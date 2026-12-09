@@ -1,12 +1,35 @@
+using System;
+using System.IO;
+using Tactica.Core.Storage;
+using Tactica.Recording;
 using TaleWorlds.MountAndBlade;
 
 namespace Tactica
 {
     public class SubModule : MBSubModuleBase
     {
+        private BattleStore? _store;
+
         protected override void OnSubModuleLoad()
         {
             base.OnSubModuleLoad();
+
+            // same place the game keeps its configs
+            string folder = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                "Mount and Blade II Bannerlord", "Tactica", "Battles");
+            _store = new BattleStore(folder);
+        }
+
+        public override void OnMissionBehaviorInitialize(Mission mission)
+        {
+            base.OnMissionBehaviorInitialize(mission);
+
+            if (_store == null || GameNetwork.IsMultiplayer)
+                return;
+
+            // the logic itself checks if this is an actual battle once it starts
+            mission.AddMissionBehavior(new BattleRecorderLogic(_store));
         }
     }
 }
