@@ -9,6 +9,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tactica", "src\Tactica\Tact
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tactica.Core", "src\Tactica.Core\Tactica.Core.csproj", "{6B6B9192-B95A-4A39-8809-7724F073BAA2}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{2C050970-45E6-4D3B-9BB0-6ADA506F9B20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tactica.Core.Tests", "tests\Tactica.Core.Tests\Tactica.Core.Tests.csproj", "{157B3A89-5FE1-4FDE-A083-B72D557548EB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,9 +30,14 @@ Global
 		{6B6B9192-B95A-4A39-8809-7724F073BAA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6B6B9192-B95A-4A39-8809-7724F073BAA2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6B6B9192-B95A-4A39-8809-7724F073BAA2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{157B3A89-5FE1-4FDE-A083-B72D557548EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{157B3A89-5FE1-4FDE-A083-B72D557548EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{157B3A89-5FE1-4FDE-A083-B72D557548EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{157B3A89-5FE1-4FDE-A083-B72D557548EB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{F848F793-2D31-49AD-BFC8-EF3C628611C3} = {A4C76C37-2BFF-4BC5-B629-9E6439506ED8}
 		{6B6B9192-B95A-4A39-8809-7724F073BAA2} = {A4C76C37-2BFF-4BC5-B629-9E6439506ED8}
+		{157B3A89-5FE1-4FDE-A083-B72D557548EB} = {2C050970-45E6-4D3B-9BB0-6ADA506F9B20}
 	EndGlobalSection
 EndGlobal
