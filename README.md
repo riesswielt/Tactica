@@ -41,6 +41,13 @@ dotnet test tests/Tactica.Core.Tests
 If the `BANNERLORD_GAME_DIR` environment variable points to your game folder, the build references the game's dlls and
 copies the module into `Modules\Tactica`. Without it, it builds against the BUTR reference assemblies (that's what CI does).
 
+## Tools used
+
+- Visual Studio 2022, .NET SDK
+- [BUTR Bannerlord templates](https://github.com/BUTR/Bannerlord.Module.Template) and reference assemblies
+- ILSpy for reading the game code
+- Claude (Anthropic) as an AI coding assistant, for writing and reviewing code
+
 ## Roadmap
 
 - [x] record casualties and formations
