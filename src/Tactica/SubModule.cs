@@ -8,7 +8,9 @@ namespace Tactica
 {
     public class SubModule : MBSubModuleBase
     {
-        private BattleStore? _store;
+        private static BattleStore? _store;
+
+        internal static BattleStore? Store => _store;
 
         protected override void OnSubModuleLoad()
         {
