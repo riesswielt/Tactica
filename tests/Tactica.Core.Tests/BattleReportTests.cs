@@ -61,6 +61,25 @@ namespace Tactica.Core.Tests
         }
 
         [Fact]
+        public void Summary_text_has_headline_and_first_notes()
+        {
+            var recorder = NewRecorder();
+            for (int i = 0; i < 6; i++)
+                recorder.AddCasualty(Casualty(100 + i, BattleSide.Attacker, TroopClass.Cavalry));
+            var record = recorder.Finish(BattleOutcome.Defeat, 200);
+
+            var report = BattleReport.Build(record, BattleAnalyzer.Analyze(record));
+            report.Notes.Add("extra 1");
+            report.Notes.Add("extra 2");
+            report.Notes.Add("extra 3");
+            string text = report.SummaryText(maxNotes: 2);
+
+            Assert.Contains("You lost 6 of 70, the enemy lost 0 of 60", text);
+            Assert.Contains("- You lost 60% of your cavalry.", text);
+            Assert.DoesNotContain("extra 2", text);
+        }
+
+        [Fact]
         public void Empty_battle_still_has_something_to_say()
         {
             var record = NewRecorder().Finish(BattleOutcome.Unknown, 0);

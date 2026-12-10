@@ -70,7 +70,9 @@ namespace Tactica.Recording
                 State = state.Value,
                 IsHero = affectedAgent.IsHero,
                 IsPlayer = affectedAgent.IsMainAgent,
-                KillerClass = killer
+                KillerClass = killer,
+                X = affectedAgent.Position.x,
+                Y = affectedAgent.Position.y
             });
         }
 
@@ -91,7 +93,16 @@ namespace Tactica.Recording
             try
             {
                 string path = _store.Save(record);
-                ShowReport(BattleAnalyzer.Analyze(record));
+                var summary = BattleAnalyzer.Analyze(record);
+                ShowReport(summary);
+
+                // retreat, defeat or leaving early: the window never opened, so use the game's popup instead
+                if (!SummaryShown)
+                {
+                    var report = BattleReport.Build(record, summary);
+                    InformationManager.ShowInquiry(new InquiryData(
+                        "Tactica: " + report.Title, report.SummaryText(), true, false, "OK", "", null, null));
+                }
                 Debug.Print("[Tactica] battle saved to " + path);
             }
             catch (Exception e)
@@ -104,17 +115,46 @@ namespace Tactica.Recording
 
         public bool IsRecording => _recorder != null && !_recorder.IsFinished;
 
-        public bool IsBattleResolved => _result != null || (Mission.MissionResult?.BattleResolved ?? false);
+        public bool IsBattleResolved =>
+            _result != null
+            || (Mission.MissionResult?.BattleResolved ?? false)
+            || !HasActiveAgents(BattleSideEnum.Attacker)
+            || !HasActiveAgents(BattleSideEnum.Defender);
+
+        // set by the report view, if it stays false the summary is shown as a popup when the mission ends
+        public bool SummaryShown { get; set; }
 
         // used by the report window, works while the battle is still going
         public BattleReport? BuildReport()
+        {
+            var record = PeekRecord();
+            return record == null ? null : BattleReport.Build(record, BattleAnalyzer.Analyze(record));
+        }
+
+        public Heatmap? BuildHeatmap(HeatmapKind kind)
+        {
+            var record = PeekRecord();
+            return record == null ? null : Heatmap.Build(record, kind);
+        }
+
+        private BattleRecord? PeekRecord()
         {
             if (!IsRecording)
                 return null;
 
             var record = _recorder!.Peek(BattleTime);
             record.Outcome = CurrentOutcome();
-            return BattleReport.Build(record, BattleAnalyzer.Analyze(record));
+            return record;
+        }
+
+        private bool HasActiveAgents(BattleSideEnum side)
+        {
+            foreach (var team in Mission.Teams)
+            {
+                if (team.Side == side && team.ActiveAgents.Count > 0)
+                    return true;
+            }
+            return false;
         }
 
         private BattleOutcome CurrentOutcome()

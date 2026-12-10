@@ -7,6 +7,7 @@ namespace Tactica.UI
     public class BattleReportVM : ViewModel
     {
         private readonly Action _onClose;
+        private readonly Action _onToggleHeatmap;
 
         private string _title = "";
         private string _subtitle = "";
@@ -14,12 +15,27 @@ namespace Tactica.UI
         private MBBindingList<ClassRowVM> _classes = new();
         private MBBindingList<TimelineBarVM> _timeline = new();
         private MBBindingList<NoteVM> _notes = new();
+        private MBBindingList<HeatmapRowVM> _heatmap = new();
+        private string _heatmapTitle = "";
+        private string _heatmapButton = "";
+        private string _keyHint = "";
 
-        public BattleReportVM(BattleReport report, Action onClose)
+        public BattleReportVM(BattleReport report, string keyName, Action onClose, Action onToggleHeatmap)
         {
             _onClose = onClose;
+            _onToggleHeatmap = onToggleHeatmap;
+            KeyHint = keyName + ": show / hide this report";
             Refresh(report);
         }
+
+        public void SetHeatmap(Heatmap map, HeatmapKind kind)
+        {
+            HeatmapGrid.Fill(Heatmap, map);
+            HeatmapTitle = kind == HeatmapKind.Deaths ? "Heatmap: where troops fell" : "Heatmap: where formations moved";
+            HeatmapButton = kind == HeatmapKind.Deaths ? "Show movement" : "Show deaths";
+        }
+
+        public void ExecuteToggleHeatmap() => _onToggleHeatmap();
 
         public void Refresh(BattleReport report)
         {
@@ -75,6 +91,34 @@ namespace Tactica.UI
         {
             get => _timeline;
             set { if (value != _timeline) { _timeline = value; OnPropertyChangedWithValue(value); } }
+        }
+
+        [DataSourceProperty]
+        public MBBindingList<HeatmapRowVM> Heatmap
+        {
+            get => _heatmap;
+            set { if (value != _heatmap) { _heatmap = value; OnPropertyChangedWithValue(value); } }
+        }
+
+        [DataSourceProperty]
+        public string HeatmapTitle
+        {
+            get => _heatmapTitle;
+            set { if (value != _heatmapTitle) { _heatmapTitle = value; OnPropertyChangedWithValue(value); } }
+        }
+
+        [DataSourceProperty]
+        public string HeatmapButton
+        {
+            get => _heatmapButton;
+            set { if (value != _heatmapButton) { _heatmapButton = value; OnPropertyChangedWithValue(value); } }
+        }
+
+        [DataSourceProperty]
+        public string KeyHint
+        {
+            get => _keyHint;
+            set { if (value != _keyHint) { _keyHint = value; OnPropertyChangedWithValue(value); } }
         }
 
         [DataSourceProperty]

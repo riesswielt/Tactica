@@ -11,6 +11,7 @@ namespace Tactica.Core.Analysis
     {
         public string Title { get; set; } = "";
         public string Subtitle { get; set; } = "";
+        public string Headline { get; set; } = "";
         public string TurningPoint { get; set; } = "";
         public List<ClassRow> Classes { get; } = new();
         public List<TimelineBar> Timeline { get; } = new();
@@ -41,7 +42,8 @@ namespace Tactica.Core.Analysis
                     BattleOutcome.Defeat => "Defeat",
                     _ => "Battle report"
                 },
-                Subtitle = $"{Time(record.DurationSeconds)}  |  {summary.Player.Fielded} vs {summary.Enemy.Fielded} troops"
+                Subtitle = $"{Time(record.DurationSeconds)}  |  {summary.Player.Fielded} vs {summary.Enemy.Fielded} troops",
+                Headline = $"You lost {summary.Player.Lost} of {summary.Player.Fielded}, the enemy lost {summary.Enemy.Lost} of {summary.Enemy.Fielded}"
             };
 
             foreach (TroopClass cls in Enum.GetValues(typeof(TroopClass)))
@@ -86,6 +88,15 @@ namespace Tactica.Core.Analysis
                 report.Notes.Add("Nothing stood out in this battle.");
 
             return report;
+        }
+
+        // plain text version for the game's popup, used when the window couldn't be shown
+        public string SummaryText(int maxNotes = 3)
+        {
+            var lines = new List<string> { Subtitle, "", Headline, TurningPoint, "" };
+            for (int i = 0; i < Notes.Count && i < maxNotes; i++)
+                lines.Add("- " + Notes[i]);
+            return string.Join("\n", lines).TrimEnd();
         }
 
         private static List<TimelineBucket> Merge(List<TimelineBucket> timeline, int maxBars)
