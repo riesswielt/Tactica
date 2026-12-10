@@ -2,8 +2,9 @@
 
 A Mount & Blade II: Bannerlord mod that records your battles and tells you what went wrong (or right).
 
-After every battle it saves a json file with casualties and formation movements, then shows a short summary in game:
-losses per side, the turning point of the fight and a few notes like *"You lost 70% of your cavalry"* or
+After every battle it saves a json file with casualties and formation movements. A report window (opens by itself when
+the battle is decided, or with **F9** any time during the battle) shows losses per troop class, a losses-over-time chart,
+the turning point of the fight and a few notes like *"You lost 70% of your cavalry"* or
 *"Archers were 30% of your army but got only 8% of the kills"*.
 
 The recorded data is also meant to be used later for training a battle AI (see roadmap).
@@ -20,6 +21,7 @@ The recorded data is also meant to be used later for training a battle AI (see r
 Files go to `Documents\Mount and Blade II Bannerlord\Tactica\Battles\battle_<date>.json`.
 
 To get all formation snapshots in one csv, open the developer console and run `tactica.export_csv`.
+[`samples/sample_battle.json`](samples/sample_battle.json) shows the format (generated, not from a real battle).
 
 ## Project layout
 
@@ -27,7 +29,8 @@ To get all formation snapshots in one csv, open the developer console and run `t
 |---|---|
 | `src/Tactica.Core` | data model, recorder, json/csv storage, analysis. No game references, so it can be tested anywhere |
 | `src/Tactica` | the actual module: `MissionLogic` that feeds game events into the recorder |
-| `tests/Tactica.Core.Tests` | xUnit tests for the core library |
+| `src/Tactica/UI` | the F9 report window (view model + mission view), prefab and brushes are in `_Module/GUI` |
+| `tests/Tactica.Core.Tests` | xUnit tests for the core library, including a generated "fake battle" that runs through the whole pipeline |
 
 ## Building
 
@@ -52,7 +55,7 @@ copies the module into `Modules\Tactica`. Without it, it builds against the BUTR
 
 - [x] record casualties and formations
 - [x] basic analysis and in-game summary
-- [ ] proper report screen (Gauntlet UI) with a timeline graph
+- [x] report window (Gauntlet UI) with a timeline graph
 - [ ] siege specific stats (walls, gates, siege engines)
 - [ ] win probability model trained on recorded battles, shown as a curve over the battle
 - [ ] formation level battle AI learned from player battles
