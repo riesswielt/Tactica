@@ -67,6 +67,14 @@ namespace Tactica.Core
             _record.Snapshots.Add(snapshot);
         }
 
+        // Current state of the battle for a live report, recording goes on after this.
+        public BattleRecord Peek(float time)
+        {
+            if (!IsFinished)
+                _record.DurationSeconds = time;
+            return _record;
+        }
+
         public BattleRecord Finish(BattleOutcome outcome, float duration)
         {
             IsFinished = true;

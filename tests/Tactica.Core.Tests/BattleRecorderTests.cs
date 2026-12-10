@@ -42,5 +42,19 @@ namespace Tactica.Core.Tests
             Assert.Single(record.Casualties);
             Assert.False(recorder.ShouldSnapshot(20));
         }
+    
+        [Fact]
+        public void Peek_does_not_stop_recording()
+        {
+            var recorder = TestData.NewRecorder();
+            recorder.AddCasualty(TestData.Casualty(1, BattleSide.Defender, TroopClass.Infantry));
+
+            var live = recorder.Peek(30);
+            recorder.AddCasualty(TestData.Casualty(31, BattleSide.Defender, TroopClass.Infantry));
+
+            Assert.Equal(30, live.DurationSeconds);
+            Assert.False(recorder.IsFinished);
+            Assert.Equal(2, recorder.Finish(BattleOutcome.Victory, 60).Casualties.Count);
+        }
     }
 }
