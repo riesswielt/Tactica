@@ -34,6 +34,9 @@ namespace Tactica.UI
         {
             base.OnMissionScreenTick(dt);
 
+            // in case the logic was added after the screen was set up
+            _logic ??= Mission.GetMissionBehavior<BattleRecorderLogic>();
+
             if (_logic == null || !_logic.IsRecording)
             {
                 if (_layer != null)
