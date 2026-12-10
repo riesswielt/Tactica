@@ -1,3 +1,4 @@
+using System.Globalization;
 using Tactica.Core.Analysis;
 using Tactica.Core.Models;
 using Xunit;
@@ -96,6 +97,27 @@ namespace Tactica.Core.Tests
             var summary = BattleAnalyzer.Analyze(recorder.Finish(BattleOutcome.Victory, 120));
 
             Assert.Contains(summary.Notes, n => n.StartsWith("Archers"));
+        }
+
+        [Fact]
+        public void Notes_look_the_same_on_turkish_windows()
+        {
+            var old = CultureInfo.CurrentCulture;
+            CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
+            try
+            {
+                var recorder = NewRecorder();
+                for (int i = 0; i < 6; i++)
+                    recorder.AddCasualty(Casualty(100 + i, Player, TroopClass.Cavalry));
+
+                var summary = BattleAnalyzer.Analyze(recorder.Finish(BattleOutcome.Defeat, 200));
+
+                Assert.Contains("You lost 60% of your cavalry.", summary.Notes);
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = old;
+            }
         }
 
         [Fact]

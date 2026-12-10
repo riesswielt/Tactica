@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using Tactica.Core.Models;
 
@@ -110,7 +111,7 @@ namespace Tactica.Core.Analysis
             foreach (var pair in player.ByClass)
             {
                 if (pair.Value.Fielded >= MinGroupSize && pair.Value.LossRate >= 0.5f)
-                    summary.Notes.Add($"You lost {pair.Value.LossRate:P0} of your {Name(pair.Key)}.");
+                    summary.Notes.Add($"You lost {Percent(pair.Value.LossRate)} of your {Name(pair.Key)}.");
             }
 
             // a lot of losses right at the start usually means a bad first engagement
@@ -119,7 +120,7 @@ namespace Tactica.Core.Analysis
                 float earlyLimit = record.DurationSeconds * 0.2f;
                 int early = record.Casualties.Count(c => c.Side == record.PlayerSide && c.State != CasualtyState.Routed && c.Time <= earlyLimit);
                 if (early >= player.Lost * 0.4f)
-                    summary.Notes.Add($"{early} of your {player.Lost} losses happened in the first {earlyLimit:0} seconds.");
+                    summary.Notes.Add($"{early} of your {player.Lost} losses happened in the first {earlyLimit.ToString("0", CultureInfo.InvariantCulture)} seconds.");
             }
 
             // ranged troops that didn't do much
@@ -129,17 +130,20 @@ namespace Tactica.Core.Analysis
                 float troopShare = (float)ranged.Fielded / Math.Max(1, player.Fielded);
                 float killShare = (float)ranged.Kills / player.Kills;
                 if (killShare < troopShare / 2)
-                    summary.Notes.Add($"Archers were {troopShare:P0} of your army but got only {killShare:P0} of the kills.");
+                    summary.Notes.Add($"Archers were {Percent(troopShare)} of your army but got only {Percent(killShare)} of the kills.");
             }
 
             if (player.Lost > 0 && summary.Enemy.Lost > 0)
             {
                 if (summary.ExchangeRatio >= 2f)
-                    summary.Notes.Add($"Good trade: {summary.ExchangeRatio:0.0} enemies down for each of your troops.");
+                    summary.Notes.Add($"Good trade: {summary.ExchangeRatio.ToString("0.0", CultureInfo.InvariantCulture)} enemies down for each of your troops.");
                 else if (summary.ExchangeRatio < 1f)
-                    summary.Notes.Add($"Bad trade: only {summary.ExchangeRatio:0.0} enemies down for each of your troops.");
+                    summary.Notes.Add($"Bad trade: only {summary.ExchangeRatio.ToString("0.0", CultureInfo.InvariantCulture)} enemies down for each of your troops.");
             }
         }
+
+        // P0 depends on the pc's culture ("80 %", "%80"...), so format it by hand
+        private static string Percent(float value) => Math.Round(value * 100).ToString(CultureInfo.InvariantCulture) + "%";
 
         private static string Name(TroopClass cls) => cls switch
         {
