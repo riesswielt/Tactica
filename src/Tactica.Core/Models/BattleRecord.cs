@@ -6,7 +6,8 @@ namespace Tactica.Core.Models
     public class BattleRecord
     {
         // bump this if the json layout changes
-        public int FormatVersion { get; set; } = 1;
+        // 2: casualties have X/Y (version 1 files load with 0,0)
+        public int FormatVersion { get; set; } = 2;
 
         public string Id { get; set; } = "";
         public DateTime StartedAtUtc { get; set; }

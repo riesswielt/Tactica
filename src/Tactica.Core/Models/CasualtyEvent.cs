@@ -10,6 +10,10 @@ namespace Tactica.Core.Models
         public bool IsHero { get; set; }
         public bool IsPlayer { get; set; }
 
+        // where the agent fell, same coordinates as FormationSnapshot.X/Y
+        public float X { get; set; }
+        public float Y { get; set; }
+
         // null when there was no attacker (e.g. routed troops)
         public TroopClass? KillerClass { get; set; }
     }

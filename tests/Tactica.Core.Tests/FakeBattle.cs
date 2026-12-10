@@ -60,7 +60,10 @@ namespace Tactica.Core.Tests
                         Side = enemyHit ? BattleSide.Defender : BattleSide.Attacker,
                         Class = (TroopClass)victim,
                         State = routed ? CasualtyState.Routed : (rng.NextDouble() < 0.4 ? CasualtyState.Unconscious : CasualtyState.Killed),
-                        KillerClass = routed ? null : (TroopClass)killer
+                        KillerClass = routed ? null : (TroopClass)killer,
+                        // fighting happens around the middle of the map
+                        X = (float)(rng.NextDouble() * 40 - 20),
+                        Y = (victim - 1) * 20f + (float)(rng.NextDouble() * 20 - 10)
                     });
                 }
             }

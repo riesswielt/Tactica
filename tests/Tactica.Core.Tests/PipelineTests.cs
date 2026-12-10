@@ -73,7 +73,7 @@ namespace Tactica.Core.Tests
             string sample = Path.Combine(AppContext.BaseDirectory, "sample_battle.json");
             var record = new BattleStore(_folder).Load(sample);
 
-            Assert.Equal(1, record.FormatVersion);
+            Assert.Equal(2, record.FormatVersion);
             Assert.NotEmpty(record.Casualties);
             Assert.NotEmpty(BattleAnalyzer.Analyze(record).Timeline);
         }

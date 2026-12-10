@@ -62,6 +62,19 @@ namespace Tactica.Core.Tests
         }
 
         [Fact]
+        public void Version_1_files_still_load()
+        {
+            // casualties had no position before format version 2
+            const string json = "{\"FormatVersion\":1,\"Id\":\"x\",\"PlayerSide\":\"Attacker\",\"Casualties\":[{\"Time\":3.0,\"Side\":\"Defender\",\"Class\":\"Ranged\",\"State\":\"Killed\"}]}";
+
+            var record = BattleStore.Deserialize(json);
+
+            Assert.Equal(1, record.FormatVersion);
+            Assert.Equal(0f, record.Casualties[0].X);
+            Assert.Equal(TroopClass.Ranged, record.Casualties[0].Class);
+        }
+
+        [Fact]
         public void Missing_folder_lists_nothing()
         {
             Assert.Empty(new BattleStore(_folder).ListBattleFiles());
