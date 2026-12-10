@@ -1,0 +1,42 @@
+<Brushes>
+  <Brush Name="Tactica.Title" Font="Galahad" TextHorizontalAlignment="Left">
+    <Styles>
+      <Style Name="Default" FontColor="#F4E1C4FF" FontSize="40" />
+    </Styles>
+  </Brush>
+
+  <Brush Name="Tactica.Header" Font="FiraSansExtraCondensed-Regular" TextHorizontalAlignment="Left">
+    <Styles>
+      <Style Name="Default" FontColor="#D9B26FFF" FontSize="22" />
+    </Styles>
+  </Brush>
+
+  <Brush Name="Tactica.Text" Font="FiraSansExtraCondensed-Regular" TextHorizontalAlignment="Left">
+    <Styles>
+      <Style Name="Default" FontColor="#E8E1D5FF" FontSize="19" />
+    </Styles>
+  </Brush>
+
+  <Brush Name="Tactica.Small" Font="FiraSansExtraCondensed-Regular" TextHorizontalAlignment="Center">
+    <Styles>
+      <Style Name="Default" FontColor="#A89F92FF" FontSize="14" />
+    </Styles>
+  </Brush>
+
+  <Brush Name="Tactica.Button" Font="FiraSansExtraCondensed-Regular" TextHorizontalAlignment="Center" TransitionDuration="0.1">
+    <Layers>
+      <BrushLayer Name="Default" Sprite="BlankWhiteSquare_9" Color="#5C4A32FF" />
+    </Layers>
+    <Styles>
+      <Style Name="Default" FontColor="#F4E1C4FF" FontSize="20">
+        <BrushLayer Name="Default" Color="#5C4A32FF" />
+      </Style>
+      <Style Name="Hovered" FontColor="#FFFFFFFF">
+        <BrushLayer Name="Default" Color="#7A6343FF" />
+      </Style>
+      <Style Name="Pressed">
+        <BrushLayer Name="Default" Color="#3E3222FF" />
+      </Style>
+    </Styles>
+  </Brush>
+</Brushes>

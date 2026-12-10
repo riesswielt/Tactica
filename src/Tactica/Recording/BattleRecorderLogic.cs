@@ -86,14 +86,7 @@ namespace Tactica.Recording
             if (_recorder == null || _recorder.IsFinished)
                 return;
 
-            var result = _result ?? Mission.MissionResult;
-            var outcome = BattleOutcome.Unknown;
-            if (result != null && result.PlayerVictory)
-                outcome = BattleOutcome.Victory;
-            else if (result != null && result.PlayerDefeated)
-                outcome = BattleOutcome.Defeat;
-
-            var record = _recorder.Finish(outcome, BattleTime);
+            var record = _recorder.Finish(CurrentOutcome(), BattleTime);
 
             try
             {
@@ -107,6 +100,31 @@ namespace Tactica.Recording
                 Debug.Print("[Tactica] could not save battle: " + e);
                 InformationManager.DisplayMessage(new InformationMessage("Tactica: could not save the battle, see rgl_log for details."));
             }
+        }
+
+        public bool IsRecording => _recorder != null && !_recorder.IsFinished;
+
+        public bool IsBattleResolved => _result != null || (Mission.MissionResult?.BattleResolved ?? false);
+
+        // used by the report window, works while the battle is still going
+        public BattleReport? BuildReport()
+        {
+            if (!IsRecording)
+                return null;
+
+            var record = _recorder!.Peek(BattleTime);
+            record.Outcome = CurrentOutcome();
+            return BattleReport.Build(record, BattleAnalyzer.Analyze(record));
+        }
+
+        private BattleOutcome CurrentOutcome()
+        {
+            var result = _result ?? Mission.MissionResult;
+            if (result == null)
+                return BattleOutcome.Unknown;
+            if (result.PlayerVictory)
+                return BattleOutcome.Victory;
+            return result.PlayerDefeated ? BattleOutcome.Defeat : BattleOutcome.Unknown;
         }
 
         private bool IsRealBattle()
@@ -129,6 +147,8 @@ namespace Tactica.Recording
             // everyone who is already on the field
             foreach (var agent in Mission.Agents)
                 OnAgentBuild(agent, null!);
+
+            InformationManager.DisplayMessage(new InformationMessage("Tactica: recording this battle, press F9 for the report"));
         }
 
         private void TakeSnapshot()
@@ -165,15 +185,10 @@ namespace Tactica.Recording
 
         private static void ShowReport(BattleSummary summary)
         {
-            var color = Color.FromUint(0xFFD9B26F);
+            // the full report is in the F9 window, this is just a short line for the log
             InformationManager.DisplayMessage(new InformationMessage(
-                $"Tactica: you lost {summary.Player.Lost}/{summary.Player.Fielded}, enemy lost {summary.Enemy.Lost}/{summary.Enemy.Fielded}", color));
-
-            if (summary.TurningPoint != null)
-                InformationManager.DisplayMessage(new InformationMessage($"Turning point at {summary.TurningPoint.Value:0}s", color));
-
-            foreach (var note in summary.Notes)
-                InformationManager.DisplayMessage(new InformationMessage(note, color));
+                $"Tactica: battle saved. You lost {summary.Player.Lost}/{summary.Player.Fielded}, enemy lost {summary.Enemy.Lost}/{summary.Enemy.Fielded}",
+                Color.FromUint(0xFFD9B26F)));
         }
     }
 }
