@@ -12,7 +12,6 @@ namespace Tactica.UI
     [DefaultView]
     public class BattleReportView : MissionView
     {
-        private const InputKey ToggleKey = InputKey.F9;
         private const float RefreshInterval = 2f;
         // wait a bit after the battle is won so the last casualties are counted
         private const float AutoOpenDelay = 3f;
@@ -44,7 +43,7 @@ namespace Tactica.UI
                 return;
             }
 
-            if (Input.IsKeyReleased(ToggleKey))
+            if (IsReportKeyReleased())
             {
                 if (_layer == null)
                     Open();
@@ -81,6 +80,25 @@ namespace Tactica.UI
         {
             Close();
             base.OnMissionScreenFinalize();
+        }
+
+        private bool IsReportKeyReleased()
+        {
+            var category = TacticaHotKeys.Category;
+            if (category == null)
+                return Input.IsKeyReleased(InputKey.F9);
+
+            // the scene layer doesn't get input while our window has focus, so check both
+            if (Released(MissionScreen.SceneLayer.Input, category))
+                return true;
+            return _layer != null && Released(_layer.Input, category);
+        }
+
+        private static bool Released(InputContext input, GameKeyContext category)
+        {
+            if (!input.IsCategoryRegistered(category))
+                input.RegisterHotKeyCategory(category);
+            return input.IsHotKeyReleased(TacticaHotKeys.OpenReport);
         }
 
         private void Open()

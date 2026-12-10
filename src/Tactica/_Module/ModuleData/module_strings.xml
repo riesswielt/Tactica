@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<strings>
+  <!-- key bindings screen. both id styles because they changed between game versions -->
+  <string id="str_hotkey_category_name.TacticaHotKeys" text="{=tactica_hotkeys}Tactica" />
+  <string id="str_hotkey_name.TacticaHotKeys_TacticaOpenReport" text="{=tactica_open_report}Detailed Battle Report" />
+  <string id="str_hotkey_description.TacticaHotKeys_TacticaOpenReport" text="{=tactica_open_report_desc}Open or close the detailed Tactica report during a battle." />
+  <string id="str_key_category_name.TacticaHotKeys" text="{=tactica_hotkeys}Tactica" />
+  <string id="str_key_name.TacticaHotKeys_TacticaOpenReport" text="{=tactica_open_report}Detailed Battle Report" />
+  <string id="str_key_description.TacticaHotKeys_TacticaOpenReport" text="{=tactica_open_report_desc}Open or close the detailed Tactica report during a battle." />
+</strings>
