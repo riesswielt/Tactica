@@ -31,7 +31,7 @@ namespace Tactica.Core.Analysis
             public float EnemyHeight { get; set; }
         }
 
-        public static BattleReport Build(BattleRecord record, BattleSummary summary, float maxBarHeight = 120f)
+        public static BattleReport Build(BattleRecord record, BattleSummary summary, float maxBarHeight = 120f, int maxBars = 10)
         {
             var report = new BattleReport
             {
@@ -60,11 +60,14 @@ namespace Tactica.Core.Analysis
                 });
             }
 
+            // long battles have too many 30s buckets for the window, so merge neighbours
+            var buckets = Merge(summary.Timeline, maxBars);
+
             int max = 1;
-            foreach (var b in summary.Timeline)
+            foreach (var b in buckets)
                 max = Math.Max(max, Math.Max(b.PlayerLosses, b.EnemyLosses));
 
-            foreach (var b in summary.Timeline)
+            foreach (var b in buckets)
             {
                 report.Timeline.Add(new TimelineBar
                 {
@@ -83,6 +86,26 @@ namespace Tactica.Core.Analysis
                 report.Notes.Add("Nothing stood out in this battle.");
 
             return report;
+        }
+
+        private static List<TimelineBucket> Merge(List<TimelineBucket> timeline, int maxBars)
+        {
+            if (timeline.Count <= maxBars)
+                return timeline;
+
+            int size = (timeline.Count + maxBars - 1) / maxBars;
+            var merged = new List<TimelineBucket>();
+            for (int i = 0; i < timeline.Count; i += size)
+            {
+                var bucket = new TimelineBucket { Start = timeline[i].Start };
+                for (int j = i; j < Math.Min(i + size, timeline.Count); j++)
+                {
+                    bucket.PlayerLosses += timeline[j].PlayerLosses;
+                    bucket.EnemyLosses += timeline[j].EnemyLosses;
+                }
+                merged.Add(bucket);
+            }
+            return merged;
         }
 
         // 135 -> "2:15"

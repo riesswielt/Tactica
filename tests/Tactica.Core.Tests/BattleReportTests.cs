@@ -47,6 +47,20 @@ namespace Tactica.Core.Tests
         }
 
         [Fact]
+        public void Long_battle_timeline_is_merged()
+        {
+            // 10 minutes = 21 buckets of 30s, should become 7 bars of 90s
+            var record = FakeBattle.Create(duration: 600);
+            var summary = BattleAnalyzer.Analyze(record);
+            var report = BattleReport.Build(record, summary, maxBars: 10);
+
+            Assert.Equal(21, summary.Timeline.Count);
+            Assert.Equal(7, report.Timeline.Count);
+            Assert.Equal("1:30", report.Timeline[1].Label);
+            Assert.Contains(report.Timeline, b => b.EnemyHeight == 120 || b.PlayerHeight == 120);
+        }
+
+        [Fact]
         public void Empty_battle_still_has_something_to_say()
         {
             var record = NewRecorder().Finish(BattleOutcome.Unknown, 0);
