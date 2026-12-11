@@ -16,6 +16,10 @@ namespace Tactica.UI
         private MBBindingList<TimelineBarVM> _timeline = new();
         private MBBindingList<NoteVM> _notes = new();
         private MBBindingList<NoteVM> _suggestions = new();
+        private MBBindingList<NoteVM> _keyMoments = new();
+        private MBBindingList<MatchupVM> _yourHits = new();
+        private MBBindingList<MatchupVM> _hitsTaken = new();
+        private const int MaxNotes = 4;
         private readonly ReportLanguage _lang;
         private MBBindingList<HeatmapRowVM> _heatmap = new();
         private string _heatmapTitle = "";
@@ -39,6 +43,13 @@ namespace Tactica.UI
             EnemyText = Texts.Get(_lang, "ui.enemy");
             NotesText = Texts.Get(_lang, "ui.notes");
             NextBattleText = Texts.Get(_lang, "ui.next_battle");
+            KeyMomentsText = Texts.Get(_lang, "ui.key_moments");
+            MatchupsText = Texts.Get(_lang, "ui.matchups");
+            YourHitsText = Texts.Get(_lang, "ui.your_hits");
+            HitsTakenText = Texts.Get(_lang, "ui.hits_taken");
+            AttackerText = Texts.Get(_lang, "ui.attacker");
+            TargetText = Texts.Get(_lang, "ui.target");
+            DownText = Texts.Get(_lang, "ui.down");
             HeatmapLegend = Texts.Get(_lang, "ui.heat_legend");
             CloseText = Texts.Get(_lang, "ui.close");
 
@@ -69,8 +80,20 @@ namespace Tactica.UI
                 Timeline.Add(new TimelineBarVM(bar));
 
             Notes.Clear();
-            foreach (var note in report.Notes)
-                Notes.Add(new NoteVM(note));
+            for (int i = 0; i < report.Notes.Count && i < MaxNotes; i++)
+                Notes.Add(new NoteVM(report.Notes[i]));
+
+            KeyMoments.Clear();
+            foreach (var moment in report.KeyMoments)
+                KeyMoments.Add(new NoteVM(moment));
+
+            YourHits.Clear();
+            foreach (var row in report.YourHits)
+                YourHits.Add(new MatchupVM(row));
+
+            HitsTaken.Clear();
+            foreach (var row in report.HitsTaken)
+                HitsTaken.Add(new MatchupVM(row));
 
             Suggestions.Clear();
             foreach (var tip in report.Suggestions)
@@ -156,6 +179,27 @@ namespace Tactica.UI
             set { if (value != _suggestions) { _suggestions = value; OnPropertyChangedWithValue(value); } }
         }
 
+        [DataSourceProperty]
+        public MBBindingList<NoteVM> KeyMoments
+        {
+            get => _keyMoments;
+            set { if (value != _keyMoments) { _keyMoments = value; OnPropertyChangedWithValue(value); } }
+        }
+
+        [DataSourceProperty]
+        public MBBindingList<MatchupVM> YourHits
+        {
+            get => _yourHits;
+            set { if (value != _yourHits) { _yourHits = value; OnPropertyChangedWithValue(value); } }
+        }
+
+        [DataSourceProperty]
+        public MBBindingList<MatchupVM> HitsTaken
+        {
+            get => _hitsTaken;
+            set { if (value != _hitsTaken) { _hitsTaken = value; OnPropertyChangedWithValue(value); } }
+        }
+
         // fixed labels, set once in the language of the game
         [DataSourceProperty] public string TroopsText { get; }
         [DataSourceProperty] public string ClassText { get; }
@@ -167,6 +211,13 @@ namespace Tactica.UI
         [DataSourceProperty] public string EnemyText { get; }
         [DataSourceProperty] public string NotesText { get; }
         [DataSourceProperty] public string NextBattleText { get; }
+        [DataSourceProperty] public string KeyMomentsText { get; }
+        [DataSourceProperty] public string MatchupsText { get; }
+        [DataSourceProperty] public string YourHitsText { get; }
+        [DataSourceProperty] public string HitsTakenText { get; }
+        [DataSourceProperty] public string AttackerText { get; }
+        [DataSourceProperty] public string TargetText { get; }
+        [DataSourceProperty] public string DownText { get; }
         [DataSourceProperty] public string HeatmapLegend { get; }
         [DataSourceProperty] public string CloseText { get; }
     }

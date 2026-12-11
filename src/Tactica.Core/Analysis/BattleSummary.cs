@@ -54,6 +54,7 @@ namespace Tactica.Core.Analysis
         public SideStats Player { get; set; } = new();
         public SideStats Enemy { get; set; } = new();
         public List<TimelineBucket> Timeline { get; } = new();
+        public float BucketSeconds { get; set; } = 30f;
 
         // last moment the side with fewer losses changed, null if one side led the whole time
         public float? TurningPoint { get; set; }

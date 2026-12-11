@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Tactica.Core.Models;
 
 namespace Tactica.Core.Analysis
@@ -17,6 +18,9 @@ namespace Tactica.Core.Analysis
         public List<TimelineBar> Timeline { get; } = new();
         public List<string> Notes { get; } = new();
         public List<string> Suggestions { get; } = new();
+        public List<string> KeyMoments { get; } = new();
+        public List<Matchup> YourHits { get; } = new();
+        public List<Matchup> HitsTaken { get; } = new();
         public ReportLanguage Language { get; set; }
 
         public class ClassRow
@@ -25,6 +29,14 @@ namespace Tactica.Core.Analysis
             public string Player { get; set; } = "";
             public string Enemy { get; set; } = "";
             public string Kills { get; set; } = "";
+        }
+
+        // "your cavalry took down 95 of their archers"
+        public class Matchup
+        {
+            public string Attacker { get; set; } = "";
+            public string Target { get; set; } = "";
+            public string Count { get; set; } = "";
         }
 
         public class TimelineBar
@@ -92,6 +104,10 @@ namespace Tactica.Core.Analysis
                 report.Notes.Add(Texts.Get(lang, "note.none"));
             report.Suggestions.AddRange(summary.Suggestions);
 
+            AddKeyMoments(report, record, summary);
+            AddMatchups(report.YourHits, record, record.EnemySide, lang);
+            AddMatchups(report.HitsTaken, record, record.PlayerSide, lang);
+
             return report;
         }
 
@@ -109,6 +125,60 @@ namespace Tactica.Core.Analysis
                     lines.Add("- " + tip);
             }
             return string.Join("\n", lines).TrimEnd();
+        }
+
+        private static void AddKeyMoments(BattleReport report, BattleRecord record, BattleSummary summary)
+        {
+            float bucketSeconds = summary.BucketSeconds;
+            var lang = report.Language;
+            var moments = report.KeyMoments;
+
+            var fallen = record.Casualties.Where(c => c.State != CasualtyState.Routed).OrderBy(c => c.Time).ToList();
+            if (fallen.Count > 0)
+                moments.Add(Texts.Get(lang, "moment.first", Time(fallen[0].Time)));
+
+            var worst = summary.Timeline.OrderByDescending(b => b.PlayerLosses).FirstOrDefault();
+            if (worst != null && worst.PlayerLosses > 0)
+                moments.Add(Texts.Get(lang, "moment.worst", Time(worst.Start), Time(worst.Start + bucketSeconds), worst.PlayerLosses));
+
+            var best = summary.Timeline.OrderByDescending(b => b.EnemyLosses).FirstOrDefault();
+            if (best != null && best.EnemyLosses > 0)
+                moments.Add(Texts.Get(lang, "moment.best", Time(best.Start), Time(best.Start + bucketSeconds), best.EnemyLosses));
+
+            var player = fallen.FirstOrDefault(c => c.IsPlayer);
+            if (player != null)
+                moments.Add(Texts.Get(lang, "moment.player_down", Time(player.Time)));
+
+            int ourHeroes = fallen.Count(c => c.IsHero && !c.IsPlayer && c.Side == record.PlayerSide);
+            int theirHeroes = fallen.Count(c => c.IsHero && c.Side == record.EnemySide);
+            if (ourHeroes + theirHeroes > 0)
+                moments.Add(Texts.Get(lang, "moment.heroes", ourHeroes, theirHeroes));
+
+            if (summary.Player.Routed + summary.Enemy.Routed > 0)
+                moments.Add(Texts.Get(lang, "moment.routed", summary.Enemy.Routed, summary.Player.Routed));
+
+            if (moments.Count == 0)
+                moments.Add(Texts.Get(lang, "moment.none"));
+        }
+
+        // top 3 killer class -> victim class pairs for casualties on the given side
+        private static void AddMatchups(List<Matchup> list, BattleRecord record, BattleSide victims, ReportLanguage lang, int max = 3)
+        {
+            var top = record.Casualties
+                .Where(c => c.Side == victims && c.State != CasualtyState.Routed && c.KillerClass != null)
+                .GroupBy(c => (killer: c.KillerClass!.Value, victim: c.Class))
+                .OrderByDescending(g => g.Count())
+                .Take(max);
+
+            foreach (var g in top)
+            {
+                list.Add(new Matchup
+                {
+                    Attacker = Texts.ClassName(lang, g.Key.killer),
+                    Target = Texts.ClassName(lang, g.Key.victim),
+                    Count = g.Count().ToString(CultureInfo.InvariantCulture)
+                });
+            }
         }
 
         private static List<TimelineBucket> Merge(List<TimelineBucket> timeline, int maxBars)

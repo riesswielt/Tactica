@@ -1,156 +1,273 @@
 <Prefab>
   <Constants>
-    <Constant Name="ColClass" Value="130" />
-    <Constant Name="ColNumber" Value="95" />
+    <Constant Name="ColClass" Value="150" />
+    <Constant Name="ColNumber" Value="110" />
+    <Constant Name="Gold" Value="#8A6B3EFF" />
   </Constants>
   <Window>
     <!-- dark overlay over the battle -->
-    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#00000088">
+    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#000000AA">
       <Children>
 
-        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1180" SuggestedHeight="920" HorizontalAlignment="Center" VerticalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#1E1A16F2">
+        <!-- outer gold border -->
+        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1180" SuggestedHeight="1010" HorizontalAlignment="Center" VerticalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#8A6B3EFF">
           <Children>
-            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="36" MarginRight="36" MarginTop="28" MarginBottom="28" StackLayout.LayoutMethod="VerticalTopToBottom">
+            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="2" MarginRight="2" MarginTop="2" MarginBottom="2" Sprite="BlankWhiteSquare_9" Color="#1A1612FF">
               <Children>
 
-                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Tactica.Title" Text="@Title" />
-                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Tactica.Text" Brush.FontColor="#A89F92FF" Text="@Subtitle" MarginBottom="20" />
+                <!-- thin inner frame -->
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="1" VerticalAlignment="Top" MarginLeft="10" MarginRight="10" MarginTop="10" Sprite="BlankWhiteSquare_9" Color="#8A6B3E99" />
+                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="1" VerticalAlignment="Bottom" MarginLeft="10" MarginRight="10" MarginBottom="10" Sprite="BlankWhiteSquare_9" Color="#8A6B3E99" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="1" HorizontalAlignment="Left" MarginLeft="10" MarginTop="10" MarginBottom="10" Sprite="BlankWhiteSquare_9" Color="#8A6B3E99" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="1" HorizontalAlignment="Right" MarginRight="10" MarginTop="10" MarginBottom="10" Sprite="BlankWhiteSquare_9" Color="#8A6B3E99" />
 
-                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                <!-- corner ornaments -->
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="14" HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="4" MarginTop="4" Sprite="BlankWhiteSquare_9" Color="#B8915AFF">
+                  <Children><Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="6" SuggestedHeight="6" HorizontalAlignment="Center" VerticalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#1A1612FF" /></Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="14" HorizontalAlignment="Right" VerticalAlignment="Top" MarginRight="4" MarginTop="4" Sprite="BlankWhiteSquare_9" Color="#B8915AFF">
+                  <Children><Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="6" SuggestedHeight="6" HorizontalAlignment="Center" VerticalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#1A1612FF" /></Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="14" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="4" MarginBottom="4" Sprite="BlankWhiteSquare_9" Color="#B8915AFF">
+                  <Children><Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="6" SuggestedHeight="6" HorizontalAlignment="Center" VerticalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#1A1612FF" /></Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" MarginRight="4" MarginBottom="4" Sprite="BlankWhiteSquare_9" Color="#B8915AFF">
+                  <Children><Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="6" SuggestedHeight="6" HorizontalAlignment="Center" VerticalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#1A1612FF" /></Children>
+                </Widget>
+
+                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="44" MarginRight="44" MarginTop="30" MarginBottom="30" StackLayout.LayoutMethod="VerticalTopToBottom">
                   <Children>
 
-                    <!-- troops table -->
-                    <ListPanel WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="430" StackLayout.LayoutMethod="VerticalTopToBottom">
+                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Tactica.Title" Text="@Title" />
+                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Tactica.Text" Brush.FontColor="#A89F92FF" Text="@Subtitle" />
+
+                    <!-- divider under the title with a small diamond-ish mark in the middle -->
+                    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="10" MarginTop="10" MarginBottom="16">
                       <Children>
-                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="@TroopsText" MarginBottom="8" />
-                        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="4">
+                        <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="1" VerticalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#8A6B3EAA" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="10" SuggestedHeight="10" HorizontalAlignment="Center" VerticalAlignment="Center" Sprite="BlankWhiteSquare_9" Color="#B8915AFF" />
+                      </Children>
+                    </Widget>
+
+                    <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                      <Children>
+
+                        <!-- left column -->
+                        <ListPanel WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="500" StackLayout.LayoutMethod="VerticalTopToBottom">
                           <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColClass" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="@ClassText" />
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Small" Text="@YouLostText" />
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Small" Text="@EnemyLostText" />
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Small" Text="@YourKillsText" />
-                          </Children>
-                        </ListPanel>
-                        <ListPanel DataSource="{Classes}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
-                          <ItemTemplate>
-                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="4">
+
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="6">
                               <Children>
-                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColClass" Brush="Tactica.Text" Text="@Name" />
-                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@Player" />
-                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@Enemy" />
-                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@Kills" />
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="8" SuggestedHeight="8" VerticalAlignment="Center" MarginRight="10" Sprite="BlankWhiteSquare_9" Color="#B8915AFF" />
+                                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="@TroopsText" />
                               </Children>
                             </ListPanel>
-                          </ItemTemplate>
-                        </ListPanel>
-                      </Children>
-                    </ListPanel>
-
-                    <!-- losses over time, two bars per 30 seconds -->
-                    <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginLeft="30" StackLayout.LayoutMethod="VerticalTopToBottom">
-                      <Children>
-                        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="8">
-                          <Children>
-                            <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="@LossesText" />
-                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="12" SuggestedHeight="12" VerticalAlignment="Center" MarginLeft="24" Sprite="BlankWhiteSquare_9" Color="#D9B26FFF" />
-                            <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" VerticalAlignment="Center" MarginLeft="6" Brush="Tactica.Small" Text="@YouText" />
-                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="12" SuggestedHeight="12" VerticalAlignment="Center" MarginLeft="16" Sprite="BlankWhiteSquare_9" Color="#A89F9299" />
-                            <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" VerticalAlignment="Center" MarginLeft="6" Brush="Tactica.Small" Text="@EnemyText" />
-                          </Children>
-                        </ListPanel>
-                        <ListPanel DataSource="{Timeline}" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="150" StackLayout.LayoutMethod="HorizontalLeftToRight">
-                          <ItemTemplate>
-                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="40">
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="2">
                               <Children>
-                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="@PlayerHeight" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="5" MarginBottom="22" Sprite="BlankWhiteSquare_9" Color="#D9B26FFF" />
-                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="@EnemyHeight" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="21" MarginBottom="22" Sprite="BlankWhiteSquare_9" Color="#A89F9299" />
-                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" VerticalAlignment="Bottom" Brush="Tactica.Small" Text="@Label" />
+                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColClass" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="@ClassText" />
+                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Small" Text="@YouLostText" />
+                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Small" Text="@EnemyLostText" />
+                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Small" Text="@YourKillsText" />
                               </Children>
-                            </Widget>
-                          </ItemTemplate>
-                        </ListPanel>
-                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="8" Brush="Tactica.Text" Brush.FontColor="#D9B26FFF" Text="@TurningPoint" />
-                      </Children>
-                    </ListPanel>
-
-                  </Children>
-                </ListPanel>
-
-                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="28" StackLayout.LayoutMethod="HorizontalLeftToRight">
-                  <Children>
-
-                    <!-- notes -->
-                    <ListPanel WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="430" StackLayout.LayoutMethod="VerticalTopToBottom">
-                      <Children>
-                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="@NotesText" MarginBottom="6" />
-                        <ListPanel DataSource="{Notes}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
-                          <ItemTemplate>
-                            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="4" Brush="Tactica.Text" Text="@Text" />
-                          </ItemTemplate>
-                        </ListPanel>
-
-                        <!-- advice for the next battle -->
-                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="18" Brush="Tactica.Header" Text="@NextBattleText" MarginBottom="6" />
-                        <ListPanel DataSource="{Suggestions}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
-                          <ItemTemplate>
-                            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="4" Brush="Tactica.Text" Brush.FontColor="#F4E1C4FF" Text="@Text" />
-                          </ItemTemplate>
-                        </ListPanel>
-                      </Children>
-                    </ListPanel>
-
-                    <!-- heatmap: 24 x 14 cells, gold = you, grey = enemy -->
-                    <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginLeft="30" StackLayout.LayoutMethod="VerticalTopToBottom">
-                      <Children>
-                        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="8">
-                          <Children>
-                            <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" VerticalAlignment="Center" Brush="Tactica.Header" Text="@HeatmapTitle" />
-                            <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="150" SuggestedHeight="32" MarginLeft="20" VerticalAlignment="Center" Brush="Tactica.Button" Command.Click="ExecuteToggleHeatmap">
-                              <Children>
-                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Tactica.Small" Brush.FontColor="#F4E1C4FF" Text="@HeatmapButton" />
-                              </Children>
-                            </ButtonWidget>
-                          </Children>
-                        </ListPanel>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="408" SuggestedHeight="240" Sprite="BlankWhiteSquare_9" Color="#2A251FFF">
-                          <Children>
-                            <ListPanel DataSource="{Heatmap}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Center" StackLayout.LayoutMethod="VerticalTopToBottom">
+                            </ListPanel>
+                            <ListPanel DataSource="{Classes}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
                               <ItemTemplate>
-                                <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
+                                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="3">
                                   <Children>
-                                    <ListPanel DataSource="{Cells}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColClass" Brush="Tactica.Text" Text="@Name" />
+                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@Player" />
+                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@Enemy" />
+                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="!ColNumber" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@Kills" />
+                                  </Children>
+                                </ListPanel>
+                              </ItemTemplate>
+                            </ListPanel>
+
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="24" MarginBottom="4">
+                              <Children>
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="8" SuggestedHeight="8" VerticalAlignment="Center" MarginRight="10" Sprite="BlankWhiteSquare_9" Color="#B8915AFF" />
+                                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="@KeyMomentsText" />
+                              </Children>
+                            </ListPanel>
+                            <ListPanel DataSource="{KeyMoments}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
+                              <ItemTemplate>
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="3" Brush="Tactica.Text" Text="@Text" />
+                              </ItemTemplate>
+                            </ListPanel>
+
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="24" MarginBottom="4">
+                              <Children>
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="8" SuggestedHeight="8" VerticalAlignment="Center" MarginRight="10" Sprite="BlankWhiteSquare_9" Color="#B8915AFF" />
+                                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="@NotesText" />
+                              </Children>
+                            </ListPanel>
+                            <ListPanel DataSource="{Notes}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
+                              <ItemTemplate>
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="3" Brush="Tactica.Text" Text="@Text" />
+                              </ItemTemplate>
+                            </ListPanel>
+
+                            <!-- advice for the next battle -->
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="24" MarginBottom="4">
+                              <Children>
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="8" SuggestedHeight="8" VerticalAlignment="Center" MarginRight="10" Sprite="BlankWhiteSquare_9" Color="#B8915AFF" />
+                                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="@NextBattleText" />
+                              </Children>
+                            </ListPanel>
+                            <ListPanel DataSource="{Suggestions}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
+                              <ItemTemplate>
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="5" Brush="Tactica.Text" Brush.FontColor="#F4E1C4FF" Text="@Text" />
+                              </ItemTemplate>
+                            </ListPanel>
+
+                          </Children>
+                        </ListPanel>
+
+                        <!-- right column -->
+                        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginLeft="50" StackLayout.LayoutMethod="VerticalTopToBottom">
+                          <Children>
+
+                            <!-- losses over time, two bars per time slot -->
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="8">
+                              <Children>
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="8" SuggestedHeight="8" VerticalAlignment="Center" MarginRight="10" Sprite="BlankWhiteSquare_9" Color="#B8915AFF" />
+                                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="@LossesText" />
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="12" SuggestedHeight="12" VerticalAlignment="Center" MarginLeft="24" Sprite="BlankWhiteSquare_9" Color="#D9B26FFF" />
+                                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" VerticalAlignment="Center" MarginLeft="6" Brush="Tactica.Small" Text="@YouText" />
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="12" SuggestedHeight="12" VerticalAlignment="Center" MarginLeft="16" Sprite="BlankWhiteSquare_9" Color="#A89F9299" />
+                                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" VerticalAlignment="Center" MarginLeft="6" Brush="Tactica.Small" Text="@EnemyText" />
+                              </Children>
+                            </ListPanel>
+                            <ListPanel DataSource="{Timeline}" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="150" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                              <ItemTemplate>
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="48">
+                                  <Children>
+                                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="16" SuggestedHeight="@PlayerHeight" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="6" MarginBottom="22" Sprite="BlankWhiteSquare_9" Color="#D9B26FFF" />
+                                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="16" SuggestedHeight="@EnemyHeight" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="24" MarginBottom="22" Sprite="BlankWhiteSquare_9" Color="#A89F9299" />
+                                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" VerticalAlignment="Bottom" Brush="Tactica.Small" Text="@Label" />
+                                  </Children>
+                                </Widget>
+                              </ItemTemplate>
+                            </ListPanel>
+                            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="6" Brush="Tactica.Text" Brush.FontColor="#D9B26FFF" Text="@TurningPoint" />
+
+                            <!-- heatmap: 24 x 14 cells, gold = you, grey = enemy -->
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="22" MarginBottom="8">
+                              <Children>
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="8" SuggestedHeight="8" VerticalAlignment="Center" MarginRight="10" Sprite="BlankWhiteSquare_9" Color="#B8915AFF" />
+                                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" VerticalAlignment="Center" Brush="Tactica.Header" Text="@HeatmapTitle" />
+                                <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="160" SuggestedHeight="32" MarginLeft="20" VerticalAlignment="Center" Brush="Tactica.Button" Command.Click="ExecuteToggleHeatmap">
+                                  <Children>
+                                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Tactica.Small" Brush.FontColor="#F4E1C4FF" Text="@HeatmapButton" />
+                                  </Children>
+                                </ButtonWidget>
+                              </Children>
+                            </ListPanel>
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="410" SuggestedHeight="242" Sprite="BlankWhiteSquare_9" Color="#5C4A32FF">
+                              <Children>
+                                <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="1" MarginRight="1" MarginTop="1" MarginBottom="1" Sprite="BlankWhiteSquare_9" Color="#2A251FFF">
+                                  <Children>
+                                    <ListPanel DataSource="{Heatmap}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Center" StackLayout.LayoutMethod="VerticalTopToBottom">
                                       <ItemTemplate>
-                                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="16" SuggestedHeight="16">
+                                        <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
                                           <Children>
-                                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#D9B26FFF" AlphaFactor="@PlayerAlpha" />
-                                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#A89F9299" AlphaFactor="@EnemyAlpha" />
+                                            <ListPanel DataSource="{Cells}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                                              <ItemTemplate>
+                                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="16" SuggestedHeight="16">
+                                                  <Children>
+                                                    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#D9B26FFF" AlphaFactor="@PlayerAlpha" />
+                                                    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#A89F9299" AlphaFactor="@EnemyAlpha" />
+                                                  </Children>
+                                                </Widget>
+                                              </ItemTemplate>
+                                            </ListPanel>
                                           </Children>
                                         </Widget>
                                       </ItemTemplate>
                                     </ListPanel>
                                   </Children>
                                 </Widget>
-                              </ItemTemplate>
+                              </Children>
+                            </Widget>
+                            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="6" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="@HeatmapLegend" />
+
+                            <!-- which troop type killed which -->
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="22" MarginBottom="6">
+                              <Children>
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="8" SuggestedHeight="8" VerticalAlignment="Center" MarginRight="10" Sprite="BlankWhiteSquare_9" Color="#B8915AFF" />
+                                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="@MatchupsText" />
+                              </Children>
                             </ListPanel>
+                            <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                              <Children>
+                                <ListPanel WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="270" StackLayout.LayoutMethod="VerticalTopToBottom">
+                                  <Children>
+                                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Tactica.Small" Brush.FontColor="#D9B26FFF" Brush.TextHorizontalAlignment="Left" Text="@YourHitsText" />
+                                    <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="2">
+                                      <Children>
+                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="105" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="@AttackerText" />
+                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="105" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="@TargetText" />
+                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="50" Brush="Tactica.Small" Text="@DownText" />
+                                      </Children>
+                                    </ListPanel>
+                                    <ListPanel DataSource="{YourHits}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
+                                      <ItemTemplate>
+                                        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="2">
+                                          <Children>
+                                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="105" Brush="Tactica.Text" Text="@Attacker" />
+                                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="105" Brush="Tactica.Text" Text="@Target" />
+                                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="50" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@Count" />
+                                          </Children>
+                                        </ListPanel>
+                                      </ItemTemplate>
+                                    </ListPanel>
+                                  </Children>
+                                </ListPanel>
+                                <ListPanel WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="270" MarginLeft="20" StackLayout.LayoutMethod="VerticalTopToBottom">
+                                  <Children>
+                                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" Brush="Tactica.Small" Brush.FontColor="#D9B26FFF" Brush.TextHorizontalAlignment="Left" Text="@HitsTakenText" />
+                                    <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="2">
+                                      <Children>
+                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="105" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="@AttackerText" />
+                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="105" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="@TargetText" />
+                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="50" Brush="Tactica.Small" Text="@DownText" />
+                                      </Children>
+                                    </ListPanel>
+                                    <ListPanel DataSource="{HitsTaken}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
+                                      <ItemTemplate>
+                                        <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginTop="2">
+                                          <Children>
+                                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="105" Brush="Tactica.Text" Text="@Attacker" />
+                                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="105" Brush="Tactica.Text" Text="@Target" />
+                                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="50" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@Count" />
+                                          </Children>
+                                        </ListPanel>
+                                      </ItemTemplate>
+                                    </ListPanel>
+                                  </Children>
+                                </ListPanel>
+                              </Children>
+                            </ListPanel>
+
                           </Children>
-                        </Widget>
-                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="6" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="@HeatmapLegend" />
+                        </ListPanel>
+
                       </Children>
                     </ListPanel>
 
                   </Children>
                 </ListPanel>
 
-              </Children>
-            </ListPanel>
+                <!-- footer -->
+                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="44" MarginBottom="34" Brush="Tactica.Small" Text="@KeyHint" />
+                <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="160" SuggestedHeight="44" HorizontalAlignment="Right" VerticalAlignment="Bottom" MarginRight="44" MarginBottom="26" Brush="Tactica.Button" Command.Click="ExecuteClose">
+                  <Children>
+                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@CloseText" />
+                  </Children>
+                </ButtonWidget>
 
-            <!-- footer -->
-            <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="36" MarginBottom="34" Brush="Tactica.Small" Text="@KeyHint" />
-            <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="160" SuggestedHeight="44" HorizontalAlignment="Right" VerticalAlignment="Bottom" MarginRight="36" MarginBottom="24" Brush="Tactica.Button" Command.Click="ExecuteClose">
-              <Children>
-                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@CloseText" />
               </Children>
-            </ButtonWidget>
+            </Widget>
           </Children>
         </Widget>
 

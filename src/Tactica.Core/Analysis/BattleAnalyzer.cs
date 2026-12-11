@@ -18,6 +18,7 @@ namespace Tactica.Core.Analysis
             summary.Player = BuildSideStats(record, record.PlayerSide);
             summary.Enemy = BuildSideStats(record, record.EnemySide);
 
+            summary.BucketSeconds = bucketSeconds;
             BuildTimeline(record, summary, bucketSeconds);
             summary.TurningPoint = FindTurningPoint(record);
             AddNotes(record, summary, lang);
@@ -114,7 +115,7 @@ namespace Tactica.Core.Analysis
             foreach (var pair in player.ByClass)
             {
                 if (pair.Value.Fielded >= MinGroupSize && pair.Value.LossRate >= 0.5f)
-                    summary.Notes.Add(Texts.Get(lang, "note.class_loss", Texts.Percent(lang, pair.Value.LossRate), Texts.ClassNameLower(lang, pair.Key)));
+                    summary.Notes.Add(Texts.Get(lang, "note.class_loss", Texts.Percent(lang, pair.Value.LossRate), Texts.ClassNameInNote(lang, pair.Key)));
             }
 
             // a lot of losses right at the start usually means a bad first engagement

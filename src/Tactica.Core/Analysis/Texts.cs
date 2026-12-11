@@ -47,10 +47,19 @@ namespace Tactica.Core.Analysis
             ["class.Ranged"] = "Ranged",
             ["class.Cavalry"] = "Cavalry",
             ["class.HorseArcher"] = "Horse archers",
-            ["class_lower.Infantry"] = "infantry",
-            ["class_lower.Ranged"] = "archers",
-            ["class_lower.Cavalry"] = "cavalry",
-            ["class_lower.HorseArcher"] = "horse archers",
+            // as used inside the "class_loss" note
+            ["class_note.Infantry"] = "infantry",
+            ["class_note.Ranged"] = "archers",
+            ["class_note.Cavalry"] = "cavalry",
+            ["class_note.HorseArcher"] = "horse archers",
+
+            ["moment.first"] = "First blood at {0}",
+            ["moment.worst"] = "Your worst moment: {0} to {1}, {2} troops lost",
+            ["moment.best"] = "Your best moment: {0} to {1}, {2} enemies down",
+            ["moment.routed"] = "{0} enemies fled, {1} of your troops fled",
+            ["moment.player_down"] = "You were knocked out at {0}",
+            ["moment.heroes"] = "Heroes down: {0} on your side, {1} on theirs",
+            ["moment.none"] = "Nothing happened yet.",
 
             ["ui.troops"] = "Troops",
             ["ui.class"] = "Class",
@@ -62,6 +71,13 @@ namespace Tactica.Core.Analysis
             ["ui.enemy"] = "Enemy",
             ["ui.notes"] = "Notes",
             ["ui.next_battle"] = "Next battle",
+            ["ui.key_moments"] = "Key moments",
+            ["ui.matchups"] = "Who beat whom",
+            ["ui.your_hits"] = "Your troops",
+            ["ui.hits_taken"] = "Enemy troops",
+            ["ui.attacker"] = "Attacker",
+            ["ui.target"] = "Target",
+            ["ui.down"] = "Down",
             ["ui.heat_deaths"] = "Heatmap: where troops fell",
             ["ui.heat_moves"] = "Heatmap: where formations moved",
             ["ui.show_deaths"] = "Show deaths",
@@ -109,10 +125,18 @@ namespace Tactica.Core.Analysis
             ["class.Ranged"] = "Okçu",
             ["class.Cavalry"] = "Süvari",
             ["class.HorseArcher"] = "Atlı okçu",
-            ["class_lower.Infantry"] = "piyade",
-            ["class_lower.Ranged"] = "okçu",
-            ["class_lower.Cavalry"] = "süvari",
-            ["class_lower.HorseArcher"] = "atlı okçu",
+            ["class_note.Infantry"] = "Piyade",
+            ["class_note.Ranged"] = "Okçu",
+            ["class_note.Cavalry"] = "Süvari",
+            ["class_note.HorseArcher"] = "Atlı okçu",
+
+            ["moment.first"] = "İlk kan: {0}",
+            ["moment.worst"] = "En zor anın: {0} - {1} arası, {2} kayıp",
+            ["moment.best"] = "En iyi anın: {0} - {1} arası, {2} düşman düştü",
+            ["moment.routed"] = "Düşmandan {0} asker kaçtı, senden {1}",
+            ["moment.player_down"] = "Sen {0} anında yaralanıp düştün",
+            ["moment.heroes"] = "Düşen kahramanlar: sende {0}, düşmanda {1}",
+            ["moment.none"] = "Henüz bir şey olmadı.",
 
             ["ui.troops"] = "Birlikler",
             ["ui.class"] = "Sınıf",
@@ -124,6 +148,13 @@ namespace Tactica.Core.Analysis
             ["ui.enemy"] = "Düşman",
             ["ui.notes"] = "Notlar",
             ["ui.next_battle"] = "Sonraki savaş için",
+            ["ui.key_moments"] = "Kilit anlar",
+            ["ui.matchups"] = "Kim kimi yendi",
+            ["ui.your_hits"] = "Senin birliklerin",
+            ["ui.hits_taken"] = "Düşman birlikleri",
+            ["ui.attacker"] = "Vuran",
+            ["ui.target"] = "Hedef",
+            ["ui.down"] = "Düşen",
             ["ui.heat_deaths"] = "Isı haritası: askerlerin düştüğü yerler",
             ["ui.heat_moves"] = "Isı haritası: birliklerin dolaştığı yerler",
             ["ui.show_deaths"] = "Ölümleri göster",
@@ -151,7 +182,7 @@ namespace Tactica.Core.Analysis
         }
 
         public static string ClassName(ReportLanguage lang, TroopClass cls) => Get(lang, "class." + cls);
-        public static string ClassNameLower(ReportLanguage lang, TroopClass cls) => Get(lang, "class_lower." + cls);
+        public static string ClassNameInNote(ReportLanguage lang, TroopClass cls) => Get(lang, "class_note." + cls);
 
         // 0.6 -> "60%" or "%60". Not using P0 because it depends on the pc's culture.
         public static string Percent(ReportLanguage lang, float value)

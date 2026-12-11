@@ -36,6 +36,20 @@ namespace Tactica.UI
         [DataSourceProperty] public float EnemyHeight { get; }
     }
 
+    public class MatchupVM : ViewModel
+    {
+        public MatchupVM(BattleReport.Matchup row)
+        {
+            Attacker = row.Attacker;
+            Target = row.Target;
+            Count = row.Count;
+        }
+
+        [DataSourceProperty] public string Attacker { get; }
+        [DataSourceProperty] public string Target { get; }
+        [DataSourceProperty] public string Count { get; }
+    }
+
     public class NoteVM : ViewModel
     {
         public NoteVM(string text)

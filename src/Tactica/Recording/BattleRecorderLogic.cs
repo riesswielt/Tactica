@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Tactica.Core;
 using Tactica.Core.Analysis;
 using Tactica.Core.Models;
@@ -16,6 +17,10 @@ namespace Tactica.Recording
         private BattleRecorder? _recorder;
         private float _startTime;
         private MissionResult? _result;
+
+        // class when the agent spawned. Horse archers without arrows or riders who lost
+        // their horse would otherwise be counted as a different class when they die.
+        private readonly Dictionary<int, TroopClass> _spawnClass = new();
 
         public BattleRecorderLogic(BattleStore store)
         {
@@ -46,7 +51,11 @@ namespace Tactica.Recording
 
             var side = GameConvert.Side(agent.Team.Side);
             if (side != null)
-                _recorder.AddFielded(side.Value, GameConvert.Class(agent));
+            {
+                var cls = GameConvert.Class(agent);
+                _spawnClass[agent.Index] = cls;
+                _recorder.AddFielded(side.Value, cls);
+            }
         }
 
         public override void OnAgentRemoved(Agent affectedAgent, Agent affectorAgent, AgentState agentState, KillingBlow blow)
@@ -61,13 +70,13 @@ namespace Tactica.Recording
 
             TroopClass? killer = null;
             if (affectorAgent != null && affectorAgent.IsHuman && affectorAgent != affectedAgent)
-                killer = GameConvert.Class(affectorAgent);
+                killer = ClassOf(affectorAgent);
 
             _recorder.AddCasualty(new CasualtyEvent
             {
                 Time = Math.Max(0, BattleTime),
                 Side = side.Value,
-                Class = GameConvert.Class(affectedAgent),
+                Class = ClassOf(affectedAgent),
                 State = state.Value,
                 IsHero = affectedAgent.IsHero,
                 IsPlayer = affectedAgent.IsMainAgent,
@@ -75,6 +84,9 @@ namespace Tactica.Recording
                 X = affectedAgent.Position.x,
                 Y = affectedAgent.Position.y
             });
+
+            // indexes can be reused by later reinforcements
+            _spawnClass.Remove(affectedAgent.Index);
         }
 
         public override void OnMissionResultReady(MissionResult missionResult)
@@ -114,6 +126,9 @@ namespace Tactica.Recording
                 InformationManager.DisplayMessage(new InformationMessage(Lang.T("msg.save_failed")));
             }
         }
+
+        private TroopClass ClassOf(Agent agent) =>
+            _spawnClass.TryGetValue(agent.Index, out var cls) ? cls : GameConvert.Class(agent);
 
         public bool IsRecording => _recorder != null && !_recorder.IsFinished;
 

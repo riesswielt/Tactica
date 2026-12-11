@@ -45,7 +45,7 @@ namespace Tactica.Core.Tests
             var report = BattleReport.Build(record, summary, lang: ReportLanguage.Turkish);
 
             Assert.Equal("Yenilgi", report.Title);
-            Assert.Contains("süvari birliklerinde kayıp oranı %60.", summary.Notes);
+            Assert.Contains("Süvari birliklerinde kayıp oranı %60.", summary.Notes);
             Assert.Contains(report.Classes, c => c.Name == "Okçu");
             Assert.NotEmpty(report.Suggestions);
             Assert.Contains("Sonraki savaş için:", report.SummaryText());
