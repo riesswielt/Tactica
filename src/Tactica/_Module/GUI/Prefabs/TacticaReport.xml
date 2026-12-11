@@ -52,9 +52,9 @@
                         <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="8">
                           <Children>
                             <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" Brush="Tactica.Header" Text="Losses over time" />
-                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="12" SuggestedHeight="12" VerticalAlignment="Center" MarginLeft="24" Sprite="BlankWhiteSquare_9" Color="#5B8FC7FF" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="12" SuggestedHeight="12" VerticalAlignment="Center" MarginLeft="24" Sprite="BlankWhiteSquare_9" Color="#D9B26FFF" />
                             <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" VerticalAlignment="Center" MarginLeft="6" Brush="Tactica.Small" Text="You" />
-                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="12" SuggestedHeight="12" VerticalAlignment="Center" MarginLeft="16" Sprite="BlankWhiteSquare_9" Color="#C0504DFF" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="12" SuggestedHeight="12" VerticalAlignment="Center" MarginLeft="16" Sprite="BlankWhiteSquare_9" Color="#A89F9299" />
                             <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" VerticalAlignment="Center" MarginLeft="6" Brush="Tactica.Small" Text="Enemy" />
                           </Children>
                         </ListPanel>
@@ -62,8 +62,8 @@
                           <ItemTemplate>
                             <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="40">
                               <Children>
-                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="@PlayerHeight" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="5" MarginBottom="22" Sprite="BlankWhiteSquare_9" Color="#5B8FC7FF" />
-                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="@EnemyHeight" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="21" MarginBottom="22" Sprite="BlankWhiteSquare_9" Color="#C0504DFF" />
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="@PlayerHeight" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="5" MarginBottom="22" Sprite="BlankWhiteSquare_9" Color="#D9B26FFF" />
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="14" SuggestedHeight="@EnemyHeight" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="21" MarginBottom="22" Sprite="BlankWhiteSquare_9" Color="#A89F9299" />
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="18" VerticalAlignment="Bottom" Brush="Tactica.Small" Text="@Label" />
                               </Children>
                             </Widget>
@@ -91,7 +91,7 @@
                       </Children>
                     </ListPanel>
 
-                    <!-- heatmap: 24 x 14 cells, blue = you, red = enemy, purple where both -->
+                    <!-- heatmap: 24 x 14 cells, gold = you, grey = enemy -->
                     <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginLeft="30" StackLayout.LayoutMethod="VerticalTopToBottom">
                       <Children>
                         <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="8">
@@ -114,8 +114,8 @@
                                       <ItemTemplate>
                                         <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="16" SuggestedHeight="16">
                                           <Children>
-                                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#5B8FC7FF" AlphaFactor="@PlayerAlpha" />
-                                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#C0504DFF" AlphaFactor="@EnemyAlpha" />
+                                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#D9B26FFF" AlphaFactor="@PlayerAlpha" />
+                                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#A89F9299" AlphaFactor="@EnemyAlpha" />
                                           </Children>
                                         </Widget>
                                       </ItemTemplate>
@@ -126,7 +126,7 @@
                             </ListPanel>
                           </Children>
                         </Widget>
-                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="6" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="Blue: you, red: enemy, purple: both. Seen from above." />
+                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="6" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="Gold: you, grey: enemy. Seen from above." />
                       </Children>
                     </ListPanel>
 
