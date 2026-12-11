@@ -1,67 +1,130 @@
-# Tactica
+<p align="center">
+  <img src="assets/video/tactica_emblem.png" width="140" alt="Tactica logo">
+</p>
 
-A Mount & Blade II: Bannerlord mod that records your battles and tells you what went wrong (or right).
+<h1 align="center">Tactica</h1>
 
-After every battle it saves a json file with casualties and formation movements, and shows a short summary as soon as
-the battle is decided: losses on both sides, the turning point and a few notes like *"You lost 70% of your cavalry"* or
-*"Archers were 30% of your army but got only 8% of the kills"*, plus up to three tips for the next battle (for example
-*"Enemy cavalry caused most of your losses. Keep your infantry close to your archers..."*). If you retreat or the
-mission ends early, the summary comes up as a popup instead.
+<p align="center">
+  <b>Battle analysis for Mount &amp; Blade II: Bannerlord</b><br>
+  Records every battle, explains why you won or lost, and tells you what to try next time.
+</p>
 
-All text is in English or Turkish, depending on the game's language setting.
+<p align="center">
+  <a href="https://github.com/riesswielt/Tactica/actions/workflows/build.yml"><img src="https://github.com/riesswielt/Tactica/actions/workflows/build.yml/badge.svg" alt="build"></a>
+  <img src="https://img.shields.io/badge/Bannerlord-v1.5.7-8A6B3E" alt="Bannerlord v1.5.7">
+  <img src="https://img.shields.io/badge/.NET-Framework%204.7.2-512BD4" alt=".NET Framework 4.7.2">
+  <img src="https://img.shields.io/badge/language-EN%20%7C%20TR-D9B26F" alt="English and Turkish">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
 
-Press **F9** (can be changed in Options > Key Bindings > Tactica) during a battle for the detailed report:
-losses per troop class, a losses-over-time chart and a heatmap of where troops fell or where formations moved.
+<p align="center">
+  <img src="docs/screenshots/report.gif" width="820" alt="Tactica detailed battle report">
+</p>
 
-The recorded data is also meant to be used later for training a battle AI (see roadmap).
+---
 
-> **Status:** early. Everything compiles against game version 1.5.7 and the analysis part has unit tests,
-> but the in-game part has not been tested much yet.
+Bannerlord's battles are chaotic, and when one goes badly the game only shows a list of casualties.
+Tactica watches the battle as it happens and turns it into a report a commander can actually learn from:
+where your troops fell, which enemy units beat which of yours, when the battle turned, and three concrete
+tips for the next fight.
 
-## What gets recorded
-
-- every troop that died, got knocked out or fled: time, position, side, troop class, what killed it
-- every 5 seconds: position, size and current order of each formation
-- how many troops each side fielded (reinforcements included) and the result
-
-Files go to `Documents\Mount and Blade II Bannerlord\Tactica\Battles\battle_<date>.json`.
-
-To get all formation snapshots in one csv, open the developer console and run `tactica.export_csv`.
-[`samples/sample_battle.json`](samples/sample_battle.json) shows the format (generated, not from a real battle).
-
-## Project layout
+## Features
 
 | | |
 |---|---|
-| `src/Tactica.Core` | data model, recorder, json/csv storage, analysis. No game references, so it can be tested anywhere |
-| `src/Tactica` | the actual module: `MissionLogic` that feeds game events into the recorder |
-| `src/Tactica/UI` | the F9 report window (view model + mission view), prefab and brushes are in `_Module/GUI` |
-| `tests/Tactica.Core.Tests` | xUnit tests for the core library, including a generated "fake battle" that runs through the whole pipeline |
+| **Battle summary** | Opens on its own when the battle is decided: result, losses on both sides, the turning point and tips for next time. |
+| **Detailed report (F9)** | Full report window, available during and after the battle. The key can be changed in *Options > Key Bindings > Tactica*. |
+| **Troops table** | Fielded and lost troops per class (infantry, ranged, cavalry, horse archers) for both sides. |
+| **Key moments** | First blood, your hardest and best 30 seconds, fallen heroes, routed troops, the moment you were knocked out. |
+| **Losses over time** | Chart of casualties in 30-second steps, with the turning point marked. |
+| **Heatmap** | Where troops died, or where formations moved, on a grid of the battlefield. |
+| **Who beat whom** | Which of your troop classes took down which enemy classes, and the other way round. |
+| **Notes and next-battle tips** | Rule-based analysis, e.g. *"Archers were 30% of your army but got only 8% of the kills"*, followed by up to three suggestions ranked by importance. |
+| **Battle log** | Every battle is saved as JSON: casualties with position, time and killer, plus formation snapshots every 5 seconds. |
+| **English and Turkish** | Follows the game's language setting. |
 
-## Building
+## Screenshots
 
-Requires the .NET SDK (8 or newer). The project was created from the [BUTR](https://github.com/BUTR/Bannerlord.Module.Template) `blmodfx` template.
+<p align="center">
+  <img src="docs/screenshots/report.jpg" width="820" alt="Detailed report"><br>
+  <sub>Detailed report: troops, key moments, losses chart, heatmap and matchups</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/screenshots/heatmap.jpg" alt="Losses chart, heatmap and matchups"></td>
+    <td width="33%"><img src="docs/screenshots/report_tr.jpg" alt="Turkish report"></td>
+    <td width="33%"><img src="docs/screenshots/battle.jpg" alt="Battle"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Losses chart, heatmap and matchups</sub></td>
+    <td align="center"><sub>The same report in Turkish</sub></td>
+    <td align="center"><sub>Every battle is recorded</sub></td>
+  </tr>
+</table>
+
+## Installation
+
+1. Download or build the module and copy the `Tactica` folder into `Mount & Blade II Bannerlord\Modules\`.
+2. Enable **Tactica** in the launcher's *Mods* tab.
+3. Start any battle (Custom Battle is the quickest way to try it). The summary appears when the battle ends; press **F9** for the full report.
+
+No other mods are needed. Harmony is not used.
+
+Battle logs are saved to `Documents\Mount and Blade II Bannerlord\Tactica\Battles\`.
+All formation snapshots can be exported to one CSV with the console command `tactica.export_csv`.
+[`samples/sample_battle.json`](samples/sample_battle.json) shows the file format.
+
+## How it works
+
+```
+ Bannerlord mission                Tactica.Core (no game references)           UI (Gauntlet)
+┌──────────────────────┐   events  ┌────────────────┐   ┌─────────────────┐   ┌────────────────────┐
+│ BattleRecorderLogic  │ ────────▶ │ BattleRecorder │ ─▶│ BattleAnalyzer  │ ─▶│ Summary panel      │
+│ (MissionLogic)       │           │ BattleRecord   │   │ BattleReport    │   │ F9 detailed report │
+└──────────────────────┘           └───────┬────────┘   └─────────────────┘   └────────────────────┘
+                                           ▼
+                                  JSON / CSV battle log
+```
+
+- **`src/Tactica.Core`** (netstandard2.0): data model, recorder, JSON/CSV storage, analysis and texts.
+  It has no references to the game, so all of the analysis is unit tested on its own.
+- **`src/Tactica`** (net472): the module. A `MissionLogic` feeds agent deaths, spawns and formation
+  states into the recorder; a `MissionView` shows the Gauntlet report windows.
+- **`tests/Tactica.Core.Tests`** (xUnit): tests for the analysis, tips, key moments and translations,
+  plus a seeded "fake battle" generator that runs the whole pipeline end to end.
+
+## Building from source
+
+Requires the .NET SDK 8 or newer.
 
 ```
 dotnet build Tactica.sln
 dotnet test tests/Tactica.Core.Tests
 ```
 
-If the `BANNERLORD_GAME_DIR` environment variable points to your game folder, the build references the game's dlls and
-copies the module into `Modules\Tactica`. Without it, it builds against the BUTR reference assemblies (that's what CI does).
-
-## Tools used
-
-- Visual Studio 2022, .NET SDK
-- [BUTR Bannerlord templates](https://github.com/BUTR/Bannerlord.Module.Template) and reference assemblies
-- ILSpy for reading the game code
-- Claude (Anthropic) as an AI coding assistant, for writing and reviewing code
+If `BANNERLORD_GAME_DIR` points to your game folder, the build references the game's DLLs and copies the
+module into `Modules\Tactica`. Without it, it builds against the
+[BUTR reference assemblies](https://github.com/BUTR/Bannerlord.ReferenceAssemblies), which is what CI does.
 
 ## Roadmap
 
-- [x] record casualties and formations
-- [x] basic analysis and in-game summary
-- [x] report window (Gauntlet UI) with a timeline graph
-- [ ] siege specific stats (walls, gates, siege engines)
-- [ ] win probability model trained on recorded battles, shown as a curve over the battle
-- [ ] formation level battle AI learned from player battles
+- [x] Record casualties and formation movements
+- [x] Analysis, notes and next-battle tips
+- [x] Report window with chart, heatmap, key moments and matchups
+- [x] English and Turkish
+- [ ] Siege statistics (walls, gates, siege engines)
+- [ ] **Win probability model** trained on recorded battles, shown as a curve over the battle
+- [ ] **Formation-level battle AI** learned from player battles (imitation learning, exported to ONNX)
+
+The battle logs Tactica writes are designed to be the training data for the two machine learning items above.
+
+## Tools used
+
+- Visual Studio 2022, .NET SDK, ILSpy
+- [BUTR Bannerlord templates](https://github.com/BUTR/Bannerlord.Module.Template) and reference assemblies
+- Claude (Anthropic) as an AI coding assistant, for writing and reviewing code
+
+## License
+
+[MIT](LICENSE). Mount & Blade II: Bannerlord is a trademark of TaleWorlds Entertainment; this is an unofficial fan project.
