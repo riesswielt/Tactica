@@ -15,6 +15,8 @@ namespace Tactica.UI
         private MBBindingList<ClassRowVM> _classes = new();
         private MBBindingList<TimelineBarVM> _timeline = new();
         private MBBindingList<NoteVM> _notes = new();
+        private MBBindingList<NoteVM> _suggestions = new();
+        private readonly ReportLanguage _lang;
         private MBBindingList<HeatmapRowVM> _heatmap = new();
         private string _heatmapTitle = "";
         private string _heatmapButton = "";
@@ -24,15 +26,30 @@ namespace Tactica.UI
         {
             _onClose = onClose;
             _onToggleHeatmap = onToggleHeatmap;
-            KeyHint = keyName + ": show / hide this report";
+            _lang = report.Language;
+            KeyHint = Texts.Get(_lang, "ui.key_details", keyName);
+
+            TroopsText = Texts.Get(_lang, "ui.troops");
+            ClassText = Texts.Get(_lang, "ui.class");
+            YouLostText = Texts.Get(_lang, "ui.you_lost");
+            EnemyLostText = Texts.Get(_lang, "ui.enemy_lost");
+            YourKillsText = Texts.Get(_lang, "ui.your_kills");
+            LossesText = Texts.Get(_lang, "ui.losses");
+            YouText = Texts.Get(_lang, "ui.you");
+            EnemyText = Texts.Get(_lang, "ui.enemy");
+            NotesText = Texts.Get(_lang, "ui.notes");
+            NextBattleText = Texts.Get(_lang, "ui.next_battle");
+            HeatmapLegend = Texts.Get(_lang, "ui.heat_legend");
+            CloseText = Texts.Get(_lang, "ui.close");
+
             Refresh(report);
         }
 
         public void SetHeatmap(Heatmap map, HeatmapKind kind)
         {
             HeatmapGrid.Fill(Heatmap, map);
-            HeatmapTitle = kind == HeatmapKind.Deaths ? "Heatmap: where troops fell" : "Heatmap: where formations moved";
-            HeatmapButton = kind == HeatmapKind.Deaths ? "Show movement" : "Show deaths";
+            HeatmapTitle = Texts.Get(_lang, kind == HeatmapKind.Deaths ? "ui.heat_deaths" : "ui.heat_moves");
+            HeatmapButton = Texts.Get(_lang, kind == HeatmapKind.Deaths ? "ui.show_moves" : "ui.show_deaths");
         }
 
         public void ExecuteToggleHeatmap() => _onToggleHeatmap();
@@ -54,6 +71,10 @@ namespace Tactica.UI
             Notes.Clear();
             foreach (var note in report.Notes)
                 Notes.Add(new NoteVM(note));
+
+            Suggestions.Clear();
+            foreach (var tip in report.Suggestions)
+                Suggestions.Add(new NoteVM(tip));
         }
 
         public void ExecuteClose() => _onClose();
@@ -127,5 +148,26 @@ namespace Tactica.UI
             get => _notes;
             set { if (value != _notes) { _notes = value; OnPropertyChangedWithValue(value); } }
         }
+
+        [DataSourceProperty]
+        public MBBindingList<NoteVM> Suggestions
+        {
+            get => _suggestions;
+            set { if (value != _suggestions) { _suggestions = value; OnPropertyChangedWithValue(value); } }
+        }
+
+        // fixed labels, set once in the language of the game
+        [DataSourceProperty] public string TroopsText { get; }
+        [DataSourceProperty] public string ClassText { get; }
+        [DataSourceProperty] public string YouLostText { get; }
+        [DataSourceProperty] public string EnemyLostText { get; }
+        [DataSourceProperty] public string YourKillsText { get; }
+        [DataSourceProperty] public string LossesText { get; }
+        [DataSourceProperty] public string YouText { get; }
+        [DataSourceProperty] public string EnemyText { get; }
+        [DataSourceProperty] public string NotesText { get; }
+        [DataSourceProperty] public string NextBattleText { get; }
+        [DataSourceProperty] public string HeatmapLegend { get; }
+        [DataSourceProperty] public string CloseText { get; }
     }
 }

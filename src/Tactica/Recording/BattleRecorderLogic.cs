@@ -3,6 +3,7 @@ using Tactica.Core;
 using Tactica.Core.Analysis;
 using Tactica.Core.Models;
 using Tactica.Core.Storage;
+using Tactica.UI;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
@@ -93,13 +94,14 @@ namespace Tactica.Recording
             try
             {
                 string path = _store.Save(record);
-                var summary = BattleAnalyzer.Analyze(record);
+                var lang = Lang.Current;
+                var summary = BattleAnalyzer.Analyze(record, lang: lang);
                 ShowReport(summary);
 
                 // retreat, defeat or leaving early: the window never opened, so use the game's popup instead
                 if (!SummaryShown)
                 {
-                    var report = BattleReport.Build(record, summary);
+                    var report = BattleReport.Build(record, summary, lang: lang);
                     InformationManager.ShowInquiry(new InquiryData(
                         "Tactica: " + report.Title, report.SummaryText(), true, false, "OK", "", null, null));
                 }
@@ -109,7 +111,7 @@ namespace Tactica.Recording
             {
                 // never crash the game because of a report
                 Debug.Print("[Tactica] could not save battle: " + e);
-                InformationManager.DisplayMessage(new InformationMessage("Tactica: could not save the battle, see rgl_log for details."));
+                InformationManager.DisplayMessage(new InformationMessage(Lang.T("msg.save_failed")));
             }
         }
 
@@ -128,7 +130,10 @@ namespace Tactica.Recording
         public BattleReport? BuildReport()
         {
             var record = PeekRecord();
-            return record == null ? null : BattleReport.Build(record, BattleAnalyzer.Analyze(record));
+            if (record == null)
+                return null;
+            var lang = Lang.Current;
+            return BattleReport.Build(record, BattleAnalyzer.Analyze(record, lang: lang), lang: lang);
         }
 
         public Heatmap? BuildHeatmap(HeatmapKind kind)
@@ -188,7 +193,7 @@ namespace Tactica.Recording
             foreach (var agent in Mission.Agents)
                 OnAgentBuild(agent, null!);
 
-            InformationManager.DisplayMessage(new InformationMessage("Tactica: recording this battle, press F9 for the report"));
+            InformationManager.DisplayMessage(new InformationMessage(Lang.T("msg.recording", TacticaHotKeys.OpenReportKeyName())));
         }
 
         private void TakeSnapshot()
@@ -227,7 +232,7 @@ namespace Tactica.Recording
         {
             // the full report is in the F9 window, this is just a short line for the log
             InformationManager.DisplayMessage(new InformationMessage(
-                $"Tactica: battle saved. You lost {summary.Player.Lost}/{summary.Player.Fielded}, enemy lost {summary.Enemy.Lost}/{summary.Enemy.Fielded}",
+                Lang.T("msg.saved", summary.Player.Lost, summary.Player.Fielded, summary.Enemy.Lost, summary.Enemy.Fielded),
                 Color.FromUint(0xFFD9B26F)));
         }
     }

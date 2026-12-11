@@ -15,12 +15,17 @@ namespace Tactica.UI
         private string _turningPoint = "";
         private string _keyHint = "";
         private MBBindingList<NoteVM> _notes = new();
+        private MBBindingList<NoteVM> _suggestions = new();
 
         public BattleSummaryVM(BattleReport report, string keyName, Action onDetails, Action onClose)
         {
             _onDetails = onDetails;
             _onClose = onClose;
-            KeyHint = $"Press {keyName} any time in battle for the detailed report";
+            var lang = report.Language;
+            KeyHint = Texts.Get(lang, "ui.key_summary", keyName);
+            NextBattleText = Texts.Get(lang, "ui.next_battle");
+            DetailsText = Texts.Get(lang, "ui.details");
+            CloseText = Texts.Get(lang, "ui.close");
             Refresh(report);
         }
 
@@ -33,6 +38,10 @@ namespace Tactica.UI
             Notes.Clear();
             for (int i = 0; i < report.Notes.Count && i < 3; i++)
                 Notes.Add(new NoteVM(report.Notes[i]));
+
+            Suggestions.Clear();
+            foreach (var tip in report.Suggestions)
+                Suggestions.Add(new NoteVM(tip));
         }
 
         public void ExecuteDetails() => _onDetails();
@@ -72,5 +81,16 @@ namespace Tactica.UI
             get => _notes;
             set { if (value != _notes) { _notes = value; OnPropertyChangedWithValue(value); } }
         }
+
+        [DataSourceProperty]
+        public MBBindingList<NoteVM> Suggestions
+        {
+            get => _suggestions;
+            set { if (value != _suggestions) { _suggestions = value; OnPropertyChangedWithValue(value); } }
+        }
+
+        [DataSourceProperty] public string NextBattleText { get; }
+        [DataSourceProperty] public string DetailsText { get; }
+        [DataSourceProperty] public string CloseText { get; }
     }
 }

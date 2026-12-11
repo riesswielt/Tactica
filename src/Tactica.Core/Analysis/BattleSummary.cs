@@ -60,6 +60,9 @@ namespace Tactica.Core.Analysis
 
         public List<string> Notes { get; } = new();
 
+        // what to do differently next time
+        public List<string> Suggestions { get; } = new();
+
         // enemy losses per own loss
         public float ExchangeRatio => Player.Lost == 0 ? Enemy.Lost : (float)Enemy.Lost / Player.Lost;
     }

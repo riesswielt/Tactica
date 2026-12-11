@@ -4,8 +4,11 @@ A Mount & Blade II: Bannerlord mod that records your battles and tells you what 
 
 After every battle it saves a json file with casualties and formation movements, and shows a short summary as soon as
 the battle is decided: losses on both sides, the turning point and a few notes like *"You lost 70% of your cavalry"* or
-*"Archers were 30% of your army but got only 8% of the kills"*. If you retreat or the mission ends early, the summary
-comes up as a popup instead.
+*"Archers were 30% of your army but got only 8% of the kills"*, plus up to three tips for the next battle (for example
+*"Enemy cavalry caused most of your losses. Keep your infantry close to your archers..."*). If you retreat or the
+mission ends early, the summary comes up as a popup instead.
+
+All text is in English or Turkish, depending on the game's language setting.
 
 Press **F9** (can be changed in Options > Key Bindings > Tactica) during a battle for the detailed report:
 losses per troop class, a losses-over-time chart and a heatmap of where troops fell or where formations moved.

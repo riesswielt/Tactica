@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Tactica.Core.Models;
@@ -9,8 +10,9 @@ namespace Tactica.Core.Analysis
     {
         // classes smaller than this are ignored for notes, 3 dead out of 4 horsemen isn't really a pattern
         private const int MinGroupSize = 8;
+        private const int MaxSuggestions = 3;
 
-        public static BattleSummary Analyze(BattleRecord record, float bucketSeconds = 30f)
+        public static BattleSummary Analyze(BattleRecord record, float bucketSeconds = 30f, ReportLanguage lang = ReportLanguage.English)
         {
             var summary = new BattleSummary();
             summary.Player = BuildSideStats(record, record.PlayerSide);
@@ -18,7 +20,8 @@ namespace Tactica.Core.Analysis
 
             BuildTimeline(record, summary, bucketSeconds);
             summary.TurningPoint = FindTurningPoint(record);
-            AddNotes(record, summary);
+            AddNotes(record, summary, lang);
+            AddSuggestions(record, summary, lang);
 
             return summary;
         }
@@ -104,54 +107,108 @@ namespace Tactica.Core.Analysis
             return turningPoint;
         }
 
-        private static void AddNotes(BattleRecord record, BattleSummary summary)
+        private static void AddNotes(BattleRecord record, BattleSummary summary, ReportLanguage lang)
         {
             var player = summary.Player;
 
             foreach (var pair in player.ByClass)
             {
                 if (pair.Value.Fielded >= MinGroupSize && pair.Value.LossRate >= 0.5f)
-                    summary.Notes.Add($"You lost {Percent(pair.Value.LossRate)} of your {Name(pair.Key)}.");
+                    summary.Notes.Add(Texts.Get(lang, "note.class_loss", Texts.Percent(lang, pair.Value.LossRate), Texts.ClassNameLower(lang, pair.Key)));
             }
 
             // a lot of losses right at the start usually means a bad first engagement
-            if (player.Lost >= 10 && record.DurationSeconds > 0)
-            {
-                float earlyLimit = record.DurationSeconds * 0.2f;
-                int early = record.Casualties.Count(c => c.Side == record.PlayerSide && c.State != CasualtyState.Routed && c.Time <= earlyLimit);
-                if (early >= player.Lost * 0.4f)
-                    summary.Notes.Add($"{early} of your {player.Lost} losses happened in the first {earlyLimit.ToString("0", CultureInfo.InvariantCulture)} seconds.");
-            }
+            int early = EarlyLosses(record, player, out float earlyLimit);
+            if (early > 0)
+                summary.Notes.Add(Texts.Get(lang, "note.early", early, player.Lost, earlyLimit.ToString("0", CultureInfo.InvariantCulture)));
 
-            // ranged troops that didn't do much
-            var ranged = player.Get(TroopClass.Ranged);
-            if (ranged.Fielded >= MinGroupSize && player.Kills >= 10)
-            {
-                float troopShare = (float)ranged.Fielded / Math.Max(1, player.Fielded);
-                float killShare = (float)ranged.Kills / player.Kills;
-                if (killShare < troopShare / 2)
-                    summary.Notes.Add($"Archers were {Percent(troopShare)} of your army but got only {Percent(killShare)} of the kills.");
-            }
+            if (WeakArchers(player, out float troopShare, out float killShare))
+                summary.Notes.Add(Texts.Get(lang, "note.archers", Texts.Percent(lang, troopShare), Texts.Percent(lang, killShare)));
 
             if (player.Lost > 0 && summary.Enemy.Lost > 0)
             {
+                string ratio = summary.ExchangeRatio.ToString("0.0", CultureInfo.InvariantCulture);
                 if (summary.ExchangeRatio >= 2f)
-                    summary.Notes.Add($"Good trade: {summary.ExchangeRatio.ToString("0.0", CultureInfo.InvariantCulture)} enemies down for each of your troops.");
+                    summary.Notes.Add(Texts.Get(lang, "note.good_trade", ratio));
                 else if (summary.ExchangeRatio < 1f)
-                    summary.Notes.Add($"Bad trade: only {summary.ExchangeRatio.ToString("0.0", CultureInfo.InvariantCulture)} enemies down for each of your troops.");
+                    summary.Notes.Add(Texts.Get(lang, "note.bad_trade", ratio));
             }
         }
 
-        // P0 depends on the pc's culture ("80 %", "%80"...), so format it by hand
-        private static string Percent(float value) => Math.Round(value * 100).ToString(CultureInfo.InvariantCulture) + "%";
-
-        private static string Name(TroopClass cls) => cls switch
+        // Advice for the next battle. Most important first, at most MaxSuggestions.
+        private static void AddSuggestions(BattleRecord record, BattleSummary summary, ReportLanguage lang)
         {
-            TroopClass.Infantry => "infantry",
-            TroopClass.Ranged => "archers",
-            TroopClass.Cavalry => "cavalry",
-            TroopClass.HorseArcher => "horse archers",
-            _ => cls.ToString()
-        };
+            var player = summary.Player;
+            var enemy = summary.Enemy;
+            var tips = new List<string>();
+            bool lost = record.Outcome == BattleOutcome.Defeat || summary.ExchangeRatio < 1f;
+
+            if (player.Lost >= MinGroupSize && lost)
+            {
+                if (player.Fielded >= enemy.Fielded * 1.2f)
+                    tips.Add("tip.more_troops_lost");
+                else if (enemy.Fielded >= player.Fielded * 1.3f)
+                    tips.Add("tip.outnumbered");
+            }
+
+            // what killed our troops
+            int known = 0, byRanged = 0, byCavalry = 0;
+            foreach (var c in record.Casualties)
+            {
+                if (c.Side != record.PlayerSide || c.State == CasualtyState.Routed || c.KillerClass == null)
+                    continue;
+                known++;
+                if (c.KillerClass == TroopClass.Ranged || c.KillerClass == TroopClass.HorseArcher)
+                    byRanged++;
+                else if (c.KillerClass == TroopClass.Cavalry)
+                    byCavalry++;
+            }
+            if (known >= MinGroupSize)
+            {
+                if (byRanged >= known * 0.4f)
+                    tips.Add("tip.enemy_ranged");
+                if (byCavalry >= known * 0.4f)
+                    tips.Add("tip.enemy_cavalry");
+            }
+
+            if (EarlyLosses(record, player, out _) > 0)
+                tips.Add("tip.early");
+            if (WeakArchers(player, out _, out _))
+                tips.Add("tip.archers");
+
+            var cavalry = player.Get(TroopClass.Cavalry);
+            if (cavalry.Fielded >= MinGroupSize && cavalry.LossRate >= 0.5f)
+                tips.Add("tip.cavalry");
+            var infantry = player.Get(TroopClass.Infantry);
+            if (infantry.Fielded >= MinGroupSize && infantry.LossRate >= 0.5f)
+                tips.Add("tip.infantry");
+
+            if (tips.Count == 0)
+                tips.Add(record.Outcome == BattleOutcome.Victory && enemy.Lost >= MinGroupSize ? "tip.good" : "tip.none");
+
+            for (int i = 0; i < tips.Count && i < MaxSuggestions; i++)
+                summary.Suggestions.Add(Texts.Get(lang, tips[i]));
+        }
+
+        // returns 0 when early losses aren't worth mentioning
+        private static int EarlyLosses(BattleRecord record, SideStats player, out float earlyLimit)
+        {
+            earlyLimit = record.DurationSeconds * 0.2f;
+            if (player.Lost < 10 || record.DurationSeconds <= 0)
+                return 0;
+
+            float limit = earlyLimit;
+            int early = record.Casualties.Count(c => c.Side == record.PlayerSide && c.State != CasualtyState.Routed && c.Time <= limit);
+            return early >= player.Lost * 0.4f ? early : 0;
+        }
+
+        // ranged troops that didn't do much
+        private static bool WeakArchers(SideStats player, out float troopShare, out float killShare)
+        {
+            var ranged = player.Get(TroopClass.Ranged);
+            troopShare = (float)ranged.Fielded / Math.Max(1, player.Fielded);
+            killShare = player.Kills == 0 ? 0 : (float)ranged.Kills / player.Kills;
+            return ranged.Fielded >= MinGroupSize && player.Kills >= 10 && killShare < troopShare / 2;
+        }
     }
 }

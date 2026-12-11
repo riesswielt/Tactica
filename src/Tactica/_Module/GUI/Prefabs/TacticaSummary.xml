@@ -17,18 +17,25 @@
                   </ItemTemplate>
                 </ListPanel>
 
+                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="16" Brush="Tactica.Header" Text="@NextBattleText" />
+                <ListPanel DataSource="{Suggestions}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom">
+                  <ItemTemplate>
+                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="4" Brush="Tactica.Text" Brush.FontColor="#F4E1C4FF" Text="@Text" />
+                  </ItemTemplate>
+                </ListPanel>
+
                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginTop="18" Brush="Tactica.Small" Brush.TextHorizontalAlignment="Left" Text="@KeyHint" />
 
                 <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Right" MarginTop="14" StackLayout.LayoutMethod="HorizontalLeftToRight">
                   <Children>
                     <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="180" SuggestedHeight="44" Brush="Tactica.Button" Command.Click="ExecuteDetails">
                       <Children>
-                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="Detailed report" />
+                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@DetailsText" />
                       </Children>
                     </ButtonWidget>
                     <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="120" SuggestedHeight="44" MarginLeft="12" Brush="Tactica.Button" Command.Click="ExecuteClose">
                       <Children>
-                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="Close" />
+                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Tactica.Text" Brush.TextHorizontalAlignment="Center" Text="@CloseText" />
                       </Children>
                     </ButtonWidget>
                   </Children>

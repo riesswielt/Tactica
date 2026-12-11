@@ -16,6 +16,8 @@ namespace Tactica.Core.Analysis
         public List<ClassRow> Classes { get; } = new();
         public List<TimelineBar> Timeline { get; } = new();
         public List<string> Notes { get; } = new();
+        public List<string> Suggestions { get; } = new();
+        public ReportLanguage Language { get; set; }
 
         public class ClassRow
         {
@@ -32,18 +34,20 @@ namespace Tactica.Core.Analysis
             public float EnemyHeight { get; set; }
         }
 
-        public static BattleReport Build(BattleRecord record, BattleSummary summary, float maxBarHeight = 120f, int maxBars = 10)
+        public static BattleReport Build(BattleRecord record, BattleSummary summary, float maxBarHeight = 120f, int maxBars = 10,
+            ReportLanguage lang = ReportLanguage.English)
         {
             var report = new BattleReport
             {
-                Title = record.Outcome switch
+                Language = lang,
+                Title = Texts.Get(lang, record.Outcome switch
                 {
-                    BattleOutcome.Victory => "Victory",
-                    BattleOutcome.Defeat => "Defeat",
-                    _ => "Battle report"
-                },
-                Subtitle = $"{Time(record.DurationSeconds)}  |  {summary.Player.Fielded} vs {summary.Enemy.Fielded} troops",
-                Headline = $"You lost {summary.Player.Lost} of {summary.Player.Fielded}, the enemy lost {summary.Enemy.Lost} of {summary.Enemy.Fielded}"
+                    BattleOutcome.Victory => "title.victory",
+                    BattleOutcome.Defeat => "title.defeat",
+                    _ => "title.report"
+                }),
+                Subtitle = Texts.Get(lang, "subtitle", Time(record.DurationSeconds), summary.Player.Fielded, summary.Enemy.Fielded),
+                Headline = Texts.Get(lang, "headline", summary.Player.Lost, summary.Player.Fielded, summary.Enemy.Lost, summary.Enemy.Fielded)
             };
 
             foreach (TroopClass cls in Enum.GetValues(typeof(TroopClass)))
@@ -55,7 +59,7 @@ namespace Tactica.Core.Analysis
 
                 report.Classes.Add(new ClassRow
                 {
-                    Name = cls.ToString(),
+                    Name = Texts.ClassName(lang, cls),
                     Player = $"{mine.Lost} / {mine.Fielded}",
                     Enemy = $"{theirs.Lost} / {theirs.Fielded}",
                     Kills = mine.Kills.ToString(CultureInfo.InvariantCulture)
@@ -80,12 +84,13 @@ namespace Tactica.Core.Analysis
             }
 
             report.TurningPoint = summary.TurningPoint != null
-                ? "Turning point at " + Time(summary.TurningPoint.Value)
-                : "No turning point, one side led the whole battle";
+                ? Texts.Get(lang, "turning.at", Time(summary.TurningPoint.Value))
+                : Texts.Get(lang, "turning.none");
 
             report.Notes.AddRange(summary.Notes);
             if (report.Notes.Count == 0)
-                report.Notes.Add("Nothing stood out in this battle.");
+                report.Notes.Add(Texts.Get(lang, "note.none"));
+            report.Suggestions.AddRange(summary.Suggestions);
 
             return report;
         }
@@ -96,6 +101,13 @@ namespace Tactica.Core.Analysis
             var lines = new List<string> { Subtitle, "", Headline, TurningPoint, "" };
             for (int i = 0; i < Notes.Count && i < maxNotes; i++)
                 lines.Add("- " + Notes[i]);
+            if (Suggestions.Count > 0)
+            {
+                lines.Add("");
+                lines.Add(Texts.Get(Language, "ui.next_battle") + ":");
+                foreach (var tip in Suggestions)
+                    lines.Add("- " + tip);
+            }
             return string.Join("\n", lines).TrimEnd();
         }
 
